@@ -16,7 +16,7 @@ black-face WebView2 UI with real VU meters.
 |---|---|
 | **BASS** | Soft/tight low-end network with a feed-forward compressor — tames boom or adds body without mud |
 | **MID-HI** | Demasking high-pass / all-pass pair — clears midrange clutter and restores clarity |
-| **SPARKLE** | High-shelf / peaking EQ — adds air and presence around 4 kHz |
+| **SPARKLE** | High-shelf / peaking EQ — adds air and presence in the high frequencies |
 | **STEREO** | Sidechain high-pass / all-pass — widens the stereo image without phase issues |
 | **OUTPUT** | Warmth saturation (2× oversampled tanh) + bypass + input/output VU meters |
 
