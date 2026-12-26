@@ -49,7 +49,7 @@ juce_add_plugin (ChameleonProcessor
     COMPANY_NAME "Martin Haverland"
     PLUGIN_MANUFACTURER_CODE SmBF
     PLUGIN_CODE ChmP
-    FORMATS VST3 Standalone
+    FORMATS VST3 AU Standalone
     PRODUCT_NAME "ChameleonProcessor"
     VERSION 0.1.0
     NEEDS_WEBVIEW2 TRUE
