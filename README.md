@@ -3,7 +3,7 @@
 **Psychoacoustic Equalizer & Stereo Widener with Analog Character**
 
 A clean, vintage-inspired equalizer and stereo processor built on a parallel
-Vitalizer topology — without the tube drive stage. ChameleonProcessor shapes
+ topology — without the tube drive stage. ChameleonProcessor shapes
 the low end, demasks the mid-highs, adds controlled top-end sparkle, widens the
 stereo image, and blends in gentle analog warmth, all through a resizable
 black-face WebView2 UI with real VU meters.
@@ -122,7 +122,7 @@ please contact the copyright holder.
 - **Author:** Martin Haverland
 - **Framework:** JUCE 9
 - **UI framework:** WebView2 with APC UI kit
-- **Inspiration:** Vitalizer-style parallel processing, minus the tube drive
+- **Inspiration:** parallel processing topology, minus the tube drive
 
 ---
 
