@@ -1,0 +1,86 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: 'Platforms to build (windows,macos,linux,all)'
+        default: 'all'
+
+jobs:
+  build-windows:
+    if: >
+      github.ref_type == 'tag' ||
+      (github.event_name == 'workflow_dispatch' &&
+       (github.event.inputs.platforms == 'all' || contains(github.event.inputs.platforms, 'windows')))
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Configure CMake
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build VST3
+        run: cmake --build build --config Release --target ChameleonProcessor_VST3
+      - name: Build Standalone
+        run: cmake --build build --config Release --target ChameleonProcessor_Standalone
+      - name: Build CLAP
+        run: cmake --build build --config Release --target ChameleonProcessor_CLAP
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-ChameleonProcessor
+          path: build/*_artefacts/Release/*
+
+  build-macos:
+    if: >
+      github.ref_type == 'tag' ||
+      (github.event_name == 'workflow_dispatch' &&
+       (github.event.inputs.platforms == 'all' || contains(github.event.inputs.platforms, 'macos')))
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Configure CMake
+        run: cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
+      - name: Build All
+        run: |
+          cmake --build build --config Release --target ChameleonProcessor_VST3
+          cmake --build build --config Release --target ChameleonProcessor_AU
+          cmake --build build --config Release --target ChameleonProcessor_Standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-ChameleonProcessor
+          path: build/*_artefacts/Release/*
+
+  build-linux:
+    if: >
+      github.ref_type == 'tag' ||
+      (github.event_name == 'workflow_dispatch' &&
+       (github.event.inputs.platforms == 'all' || contains(github.event.inputs.platforms, 'linux')))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake libasound2-dev libfreetype6-dev \
+            libgl1-mesa-dev libx11-dev libxcomposite-dev libxcursor-dev \
+            libxext-dev libxinerama-dev libxrandr-dev libwebkit2gtk-4.0-dev
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build All
+        run: |
+          cmake --build build --target ChameleonProcessor_VST3
+          cmake --build build --target ChameleonProcessor_LV2
+          cmake --build build --target ChameleonProcessor_Standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-ChameleonProcessor
+          path: build/*_artefacts/*
