@@ -51,6 +51,7 @@ jobs:
         run: |
           cmake --build build --config Release --target ChameleonProcessor_VST3
           cmake --build build --config Release --target ChameleonProcessor_AU
+          cmake --build build --config Release --target ChameleonProcessor_CLAP
           cmake --build build --config Release --target ChameleonProcessor_Standalone
       - uses: actions/upload-artifact@v4
         with:
@@ -79,6 +80,7 @@ jobs:
         run: |
           cmake --build build --target ChameleonProcessor_VST3
           cmake --build build --target ChameleonProcessor_LV2
+          cmake --build build --target ChameleonProcessor_CLAP
           cmake --build build --target ChameleonProcessor_Standalone
       - uses: actions/upload-artifact@v4
         with:

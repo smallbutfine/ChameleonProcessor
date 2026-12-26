@@ -13,7 +13,7 @@ find_package(JUCE)
 # ============================================
 # OPTIONAL FEATURES
 # ============================================
-option(ChameleonProcessor_ENABLE_CLAP "Build ChameleonProcessor in CLAP format" OFF)
+option(ChameleonProcessor_ENABLE_CLAP "Build ChameleonProcessor in CLAP format" ON)
 option(ChameleonProcessor_UI_KIT "Build ChameleonProcessor with the APC UI kit bridge" ON)
 
 # ============================================
@@ -55,7 +55,7 @@ juce_add_plugin (ChameleonProcessor
     NEEDS_WEBVIEW2 TRUE
 )
 
-# CLAP (opt-in, requires clap-juce-extensions submodule — OFF by default in standalone)
+# CLAP (requires clap-juce-extensions submodule — ON by default in standalone)
 if(ChameleonProcessor_ENABLE_CLAP AND COMMAND clap_juce_extensions_plugin)
     clap_juce_extensions_plugin (TARGET ChameleonProcessor
         CLAP_ID "com.smallbutfine.chameleonprocessor"
