@@ -1,0 +1,42 @@
+﻿{
+    "schema":  "apc-preset/1.0",
+    "kind":  "preset",
+    "id":  "pre_7e8531d5-36c2-4b63-a0f3-2f88694a2236",
+    "name":  "Bass Instrument",
+    "author":  "smallbutfine",
+    "created":  "2026-12-25T16:20:00.000Z",
+    "app_version":  "0.1.0",
+    "meta":  {
+                 "category":  "eq-filter",
+                 "subcategory":  "eq",
+                 "axes":  {
+                              "bri":  "muted",
+                              "war":  "warm",
+                              "agg":  "firm",
+                              "wid":  "mono",
+                              "dep":  "sub-heavy",
+                              "mov":  "static"
+                          },
+                 "moods":  [
+                               "warm",
+                               "aggressive"
+                           ],
+                 "tags":  [
+                              "bass",
+                              "sub",
+                              "mono-low-end"
+                          ],
+                 "desc":  "Electric/acoustic bass focus: maximum soft-side parallel bass with gentle compression for consistent weight, width at zero so everything below the crossover stays mono, warmth for finger character."
+             },
+    "params":  {
+                   "chmp_bass_gain":  1.0,
+                   "chmp_bass_sound":  0.15,
+                   "chmp_bass_comp_thresh":  -14.0,
+                   "chmp_mid_hi_tune":  2500.0,
+                   "chmp_process_mix":  0.25,
+                   "chmp_lc_eq_freq":  2500.0,
+                   "chmp_lc_eq_intensity":  1.5,
+                   "chmp_stereo_width":  0.0,
+                   "chmp_warmth":  0.35
+               }
+}

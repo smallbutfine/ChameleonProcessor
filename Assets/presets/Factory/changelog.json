@@ -1,0 +1,62 @@
+{
+  "schema": "apc-pack-changelog/1.0",
+  "entries": [
+    {
+      "date": "2026-12-25T16:16:19.864Z",
+      "pack_version": "1.0.0",
+      "from": "_wip",
+      "added": [
+        {
+          "id": "pre_1115c75c-b147-42b3-8e48-3798701d24e2",
+          "kind": "preset",
+          "name": "Acoustic Guitar",
+          "path": "Acoustic Guitar.preset"
+        },
+        {
+          "id": "pre_a60f5a3f-af9c-4b35-86e1-66280dac01a1",
+          "kind": "preset",
+          "name": "Bass Instrument",
+          "path": "Bass Instrument.preset"
+        },
+        {
+          "id": "pre_52782402-5d50-4510-b1c1-9d09d954558d",
+          "kind": "preset",
+          "name": "Drum Bus Punch",
+          "path": "Drum Bus Punch.preset"
+        },
+        {
+          "id": "pre_e5ae19c2-80d9-4293-9943-7935015e2493",
+          "kind": "preset",
+          "name": "Mastering Glue",
+          "path": "Mastering Glue.preset"
+        },
+        {
+          "id": "pre_8e2cef09-f606-4670-9686-4450f4e084a9",
+          "kind": "preset",
+          "name": "Mix Bus Open",
+          "path": "Mix Bus Open.preset"
+        },
+        {
+          "id": "pre_69ecfb65-cee6-4df7-962a-b1e664c493a7",
+          "kind": "preset",
+          "name": "Piano",
+          "path": "Piano.preset"
+        },
+        {
+          "id": "pre_e7ca4ef2-fe59-4876-9ff5-c1af99fb2a21",
+          "kind": "preset",
+          "name": "Synth Width",
+          "path": "Synth Width.preset"
+        },
+        {
+          "id": "pre_1d6ee18a-95e4-451e-b951-b8c0211fc376",
+          "kind": "preset",
+          "name": "Vocal Presence",
+          "path": "Vocal Presence.preset"
+        }
+      ],
+      "changed": [],
+      "samples": []
+    }
+  ]
+}

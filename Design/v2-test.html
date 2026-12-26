@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — APC design preview</title>
+<link rel="stylesheet" href="apc-ui/apc-core.css">
+<link rel="stylesheet" href="apc-ui/apc-components.css">
+<link rel="stylesheet" href="apc-ui/apc-widgets.css">
+<link rel="stylesheet" href="apc-ui/apc-viz.css">
+<style>
+:root {
+  --cols: 60;
+  --rows: 16;
+  --apc-letterbox: var(--surface);
+  --apc-letterbox: #0a0a0a;
+  --surface: #0a0a0a;
+  --plate: #141414;
+  --plate-2: #1c1c1c;
+  --plate-3: #242424;
+  --wash: rgba(255,255,255,.05);
+  --inset: #0e0e0e;
+  --knob: #282828;
+  --rule: #8a8a8a;
+  --rule-2: #2c2c2c;
+  --grip-ink: #6a6a6a;
+  --ink: #f2f2f2;
+  --ink-2: #d0d0d0;
+  --ink-3: #9a9a9a;
+  --accent: #ffb000;
+  --accent-ink: #1a1200;
+  --accent-text: #ffc44d;
+  --ok: #ffb000;
+  --ok-text: #ffc44d;
+  --apc-danger: #e0482d;
+  --apc-danger-text: #ff7a5c;
+  --led-on: #ffb000;
+  --led-off: #2c2c2c;
+  --meter-ok: #ffb000;
+  --meter-warn: #ff7a1a;
+  --meter-clip: #e0482d;
+  --day-meter-face: #0e0e0e;
+  --font-ui: 'Inter', system-ui, sans-serif;
+}
+
+</style>
+</head>
+<body>
+  <!-- composed from ui-map.json — do not hand-edit layout; edit the map -->
+<div class="apc-plate">
+    <div class="apc-cell apc-section" id="sec-mast" style="left:0.5rem;top:0.25rem;width:59rem;height:2rem;"><span class="apc-sec-tag">CHAMELEON PROCESSOR</span></div>
+    <div class="apc-cell apc-section" id="sec-bass" style="left:0.5rem;top:3rem;width:14rem;height:11.5rem;"><span class="apc-sec-tag">BASS</span></div>
+    <div class="apc-cell apc-section" id="sec-midhi" style="left:15.5rem;top:3rem;width:9.5rem;height:11.5rem;"><span class="apc-sec-tag">MID-HI</span></div>
+    <div class="apc-cell apc-section" id="sec-lceq" style="left:26rem;top:3rem;width:9.5rem;height:11.5rem;"><span class="apc-sec-tag">LC-EQ</span></div>
+    <div class="apc-cell apc-section" id="sec-stereo" style="left:36.5rem;top:3rem;width:6rem;height:11.5rem;"><span class="apc-sec-tag">STEREO</span></div>
+    <div class="apc-cell apc-section" id="sec-out" style="left:43.5rem;top:3rem;width:16rem;height:11.5rem;"><span class="apc-sec-tag">OUT</span></div>
+    <div class="apc-cell apc-well" id="cv-meter_in" style="left:44.5rem;top:7.75rem;width:6.5rem;height:6.25rem;"><canvas data-fit="fit_meter_in"></canvas></div>
+    <div class="apc-cell apc-well" id="cv-meter_out" style="left:52rem;top:7.75rem;width:6.5rem;height:6.25rem;"><canvas data-fit="fit_meter_out"></canvas></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_bass_gain" data-param="chmp_bass_gain" style="left:1rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">GAIN</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_bass_sound" data-param="chmp_bass_sound" style="left:5.5rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">SOFT/TIGHT</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_bass_comp_thresh" data-param="chmp_bass_comp_thresh" style="left:10rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">COMP THRESH</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_mid_hi_tune" data-param="chmp_mid_hi_tune" style="left:16rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">TUNE</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_process_mix" data-param="chmp_process_mix" style="left:20.5rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">PROCESS</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_lc_eq_freq" data-param="chmp_lc_eq_freq" style="left:26.5rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">FREQ</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_lc_eq_intensity" data-param="chmp_lc_eq_intensity" style="left:31rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">INTENSITY</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_stereo_width" data-param="chmp_stereo_width" style="left:37.5rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">WIDTH</div></div>
+    <button class="apc-cell apc-psw" id="ctl-chmp_bypass" data-param="chmp_bypass" aria-checked="false" style="left:49.5rem;top:4.75rem;width:4rem;height:2.5rem;"><span class="led"></span><span>BYPASS</span></button>
+    <div class="apc-cell apc-ctl-label" id="ctl-version" style="left:50rem;top:0.75rem;width:8.5rem;height:1rem;">v0.0.0</div>
+    <div class="apc-grip" id="ctl-grip" title="Drag to resize"></div>
+</div>
+<script src="apc-ui/apc-fit.js"></script>
+<script>
+window.fit_meter_in = (function(label){ return function(ctx,w,h){
+    var st=getComputedStyle(document.documentElement);
+    var ink=st.getPropertyValue('--ink').trim()||'#28241d';
+    var face=st.getPropertyValue('--day-meter-face').trim()||'#f2ecdc';
+    var green=st.getPropertyValue('--accent').trim()||'#1f7a3d';
+    var red='#d9531e', cx=w/2, cy=h*0.97, R=Math.min(w*0.46,h*0.88);
+    var g=ctx.createLinearGradient(0,0,0,h);
+    g.addColorStop(0,'#f7f2e4'); g.addColorStop(1,face);
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+    function ang(db){return Math.PI*(1.15+0.7*(db+20)/23);}
+    var ticks=[-20,-15,-10,-7,-5,-3,-2,-1,0,1,2,3];
+    ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=R*0.008;
+    ctx.beginPath();ctx.arc(cx,cy,R,ang(-20),ang(3));ctx.stroke();
+    ctx.globalAlpha=.5;ctx.lineWidth=R*0.02;
+    ctx.strokeStyle=green;ctx.beginPath();ctx.arc(cx,cy,R*0.90,ang(-7),ang(-1));ctx.stroke();
+    ctx.globalAlpha=.25;ctx.strokeStyle=red;ctx.lineWidth=R*0.09;
+    ctx.beginPath();ctx.arc(cx,cy,R*0.955,ang(0),ang(3));ctx.stroke();ctx.globalAlpha=1;
+    ctx.strokeStyle=ink;ctx.lineWidth=R*0.012;
+    ctx.font='bold '+Math.round(R*0.10)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(var i=0;i<ticks.length;i++){var a=ang(ticks[i]),c1=Math.cos(a),s1=Math.sin(a);
+      var maj=(ticks[i]===-20||ticks[i]===-10||ticks[i]===-7||ticks[i]===0||ticks[i]===3);
+      ctx.beginPath();ctx.moveTo(cx+c1*R*(maj?0.86:0.91),cy+s1*R*(maj?0.86:0.91));
+      ctx.lineTo(cx+c1*R,cy+s1*R);ctx.stroke();
+      if(ticks[i]>-15&&ticks[i]<3&&ticks[i]%1===0){
+        ctx.fillStyle=ticks[i]>=0?red:ink;
+        ctx.fillText(ticks[i]>0?'+'+ticks[i]:''+ticks[i],cx+c1*R*0.74,cy+s1*R*0.74);}}
+    ctx.fillStyle=ink;ctx.globalAlpha=.8;
+    ctx.font='bold '+Math.round(R*0.16)+'px sans-serif';
+    ctx.fillText('NOIZEFIELD',cx,cy-R*0.52);
+    ctx.font=Math.round(R*0.075)+'px sans-serif';
+    ctx.fillText('CHANNEL '+(label||''),cx,cy-R*0.36);
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=ink;ctx.lineWidth=R*0.018;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(ang(-3))*R*0.82,cy+Math.sin(ang(-3))*R*0.82);ctx.stroke();
+    ctx.fillStyle=ink;ctx.beginPath();ctx.arc(cx,cy,R*0.055,0,7);ctx.fill();
+    ctx.fillStyle=red;ctx.beginPath();ctx.arc(w-R*0.12,h*0.10,R*0.035,0,7);ctx.fill();
+    var sh=ctx.createLinearGradient(0,0,0,h*0.5);
+    sh.addColorStop(0,'rgba(255,255,255,.28)');sh.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=sh;ctx.fillRect(0,0,w,h*0.5);
+  }; })("IN");
+window.fit_meter_out = (function(label){ return function(ctx,w,h){
+    var st=getComputedStyle(document.documentElement);
+    var ink=st.getPropertyValue('--ink').trim()||'#28241d';
+    var face=st.getPropertyValue('--day-meter-face').trim()||'#f2ecdc';
+    var green=st.getPropertyValue('--accent').trim()||'#1f7a3d';
+    var red='#d9531e', cx=w/2, cy=h*0.97, R=Math.min(w*0.46,h*0.88);
+    var g=ctx.createLinearGradient(0,0,0,h);
+    g.addColorStop(0,'#f7f2e4'); g.addColorStop(1,face);
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+    function ang(db){return Math.PI*(1.15+0.7*(db+20)/23);}
+    var ticks=[-20,-15,-10,-7,-5,-3,-2,-1,0,1,2,3];
+    ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=R*0.008;
+    ctx.beginPath();ctx.arc(cx,cy,R,ang(-20),ang(3));ctx.stroke();
+    ctx.globalAlpha=.5;ctx.lineWidth=R*0.02;
+    ctx.strokeStyle=green;ctx.beginPath();ctx.arc(cx,cy,R*0.90,ang(-7),ang(-1));ctx.stroke();
+    ctx.globalAlpha=.25;ctx.strokeStyle=red;ctx.lineWidth=R*0.09;
+    ctx.beginPath();ctx.arc(cx,cy,R*0.955,ang(0),ang(3));ctx.stroke();ctx.globalAlpha=1;
+    ctx.strokeStyle=ink;ctx.lineWidth=R*0.012;
+    ctx.font='bold '+Math.round(R*0.10)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(var i=0;i<ticks.length;i++){var a=ang(ticks[i]),c1=Math.cos(a),s1=Math.sin(a);
+      var maj=(ticks[i]===-20||ticks[i]===-10||ticks[i]===-7||ticks[i]===0||ticks[i]===3);
+      ctx.beginPath();ctx.moveTo(cx+c1*R*(maj?0.86:0.91),cy+s1*R*(maj?0.86:0.91));
+      ctx.lineTo(cx+c1*R,cy+s1*R);ctx.stroke();
+      if(ticks[i]>-15&&ticks[i]<3&&ticks[i]%1===0){
+        ctx.fillStyle=ticks[i]>=0?red:ink;
+        ctx.fillText(ticks[i]>0?'+'+ticks[i]:''+ticks[i],cx+c1*R*0.74,cy+s1*R*0.74);}}
+    ctx.fillStyle=ink;ctx.globalAlpha=.8;
+    ctx.font='bold '+Math.round(R*0.16)+'px sans-serif';
+    ctx.fillText('NOIZEFIELD',cx,cy-R*0.52);
+    ctx.font=Math.round(R*0.075)+'px sans-serif';
+    ctx.fillText('CHANNEL '+(label||''),cx,cy-R*0.36);
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=ink;ctx.lineWidth=R*0.018;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(ang(-3))*R*0.82,cy+Math.sin(ang(-3))*R*0.82);ctx.stroke();
+    ctx.fillStyle=ink;ctx.beginPath();ctx.arc(cx,cy,R*0.055,0,7);ctx.fill();
+    ctx.fillStyle=red;ctx.beginPath();ctx.arc(w-R*0.12,h*0.10,R*0.035,0,7);ctx.fill();
+    var sh=ctx.createLinearGradient(0,0,0,h*0.5);
+    sh.addColorStop(0,'rgba(255,255,255,.28)');sh.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=sh;ctx.fillRect(0,0,w,h*0.5);
+  }; })("OUT");
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.APC) APC.mountKit(document);
+  });
+</script>
+<!--
+  [note] Production: VU-style needle meter drawn on this canvas by plugin UI JS, fed by viz meter events (data-meter="in"); amber safe zone, red clip lamp. (on meter_in)
+  [note] Production: VU-style needle meter drawn on this canvas by plugin UI JS, fed by viz meter events (data-meter="out"); amber safe zone, red clip lamp. (on meter_out)
+  [note] Binds to JucePlugin_VersionString at impl. (on version)
+  [note] White silkscreen brand caption on black nameplate band; typography per v2-style-guide.md. (on mast)
+-->
+</body>
+</html>

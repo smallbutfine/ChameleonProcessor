@@ -1,0 +1,35 @@
+{
+  "schema": "apc-preset/1.0",
+  "kind": "preset",
+  "id": "pre_1115c75c-b147-42b3-8e48-3798701d24e2",
+  "name": "Acoustic Guitar",
+  "author": "smallbutfine",
+  "created": "2026-12-25T16:20:00.000Z",
+  "app_version": "0.1.0",
+  "meta": {
+    "category": "eq-filter",
+    "subcategory": "eq",
+    "axes": {
+      "bri": "bright",
+      "war": "warm",
+      "agg": "gentle",
+      "wid": "wide",
+      "dep": "mid",
+      "mov": "static"
+    },
+    "moods": ["warm", "nostalgic"],
+    "tags": ["acoustic-guitar", "sparkle"],
+    "desc": "Fingerpicked and strummed acoustic: body-weight lows with the compressor keeping boom in check, string definition from the demasking network at 4.2 kHz, gentle top sparkle."
+  },
+  "params": {
+    "chmp_bass_gain": 0.5,
+    "chmp_bass_sound": 0.4,
+    "chmp_bass_comp_thresh": -20.0,
+    "chmp_mid_hi_tune": 4200.0,
+    "chmp_process_mix": 0.45,
+    "chmp_lc_eq_freq": 5000.0,
+    "chmp_lc_eq_intensity": 3.5,
+    "chmp_stereo_width": 0.45,
+    "chmp_warmth": 0.1
+  }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Presets</title>
+<link rel="stylesheet" href="apc-ui/apc-core.css">
+<link rel="stylesheet" href="apc-ui/apc-components.css">
+<link rel="stylesheet" href="apc-ui/apc-widgets.css">
+<link rel="stylesheet" href="apc-ui/apc-viz.css">
+<style>
+  /* ========================================================================
+     ChameleonProcessor — floating preset browser page
+     Same vintage-black tokens as the plugin UI (Source/ui/public/index.html),
+     at the kit's natural 1rem scale: this page lives in a roomy OS window,
+     not on the rem-scaled 60x14 plate.
+     ======================================================================== */
+  :root {
+    color-scheme: dark;
+    --apc-letterbox: #0a0a0a;
+    --surface: #0a0a0a;
+    --plate: #141414;
+    --plate-2: #1c1c1c;
+    --plate-3: #242424;
+    --wash: rgba(255,255,255,.05);
+    --inset: #0e0e0e;
+    --knob: #282828;
+    --rule: #8a8a8a;
+    --rule-2: #2c2c2c;
+    --grip-ink: #6a6a6a;
+    --ink: #f2f2f2;
+    --ink-2: #d0d0d0;
+    --ink-3: #9a9a9a;
+    --accent: #ffb000;
+    --accent-ink: #1a1200;
+    --accent-text: #ffc44d;
+    --ok: #ffb000;
+    --ok-text: #ffc44d;
+    --apc-danger: #e0482d;
+    --apc-danger-text: #ff7a5c;
+    --led-on: #ffb000;
+    --led-off: #2c2c2c;
+    --meter-ok: #ffb000;
+    --meter-warn: #ff7a1a;
+    --meter-clip: #e0482d;
+    --day-meter-face: #0e0e0e;
+    --t-label: max(9px, .5625rem);
+    --font-ui: 'Inter', system-ui, sans-serif;
+    /* pinned so a light-mode OS cannot flip the kit day theme */
+    --apc-overlay: rgba(4, 12, 17, .62);
+    --apc-shadow-pop: 0 10px 30px rgba(4, 12, 17, .62);
+    --sh-raised: 0 1px 2px rgba(4, 12, 17, .55);
+    --sh-recess: inset 0 1px 0 rgba(255, 255, 255, .05);
+    --sh-knob: 0 3px 7px rgba(4, 12, 17, .55), inset 0 1px 0 rgba(255, 255, 255, .16);
+    --halo: rgba(255, 176, 0, .24);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--plate);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    overflow: hidden;
+  }
+
+  #browser-host { position: absolute; inset: .625rem; }
+
+  /* Filter chips: give the bar half a line of extra air and let three
+     wrapped rows fit without clipping (kit default is 3.6rem unpadded). */
+  .apc-pb__filters { max-height: 4.4rem; padding: .25rem 0; }
+</style>
+</head>
+<body>
+<div id="browser-host"></div>
+
+<!-- APC_KIT_SCRIPTS -->
+
+<script>
+(function () {
+  'use strict';
+  function mount () {
+    var host = document.getElementById('browser-host');
+    if (window.APC && APC.presetsUI && host && !host.firstChild)
+      APC.presetsUI.createBrowser(host, {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "schema": "apc-preset/1.0",
+  "kind": "preset",
+  "id": "pre_69ecfb65-cee6-4df7-962a-b1e664c493a7",
+  "name": "Piano",
+  "author": "smallbutfine",
+  "created": "2026-12-25T16:20:00.000Z",
+  "app_version": "0.1.0",
+  "meta": {
+    "category": "eq-filter",
+    "subcategory": "eq",
+    "axes": {
+      "bri": "neutral",
+      "war": "warm",
+      "agg": "gentle",
+      "wid": "wide",
+      "dep": "deep",
+      "mov": "static"
+    },
+    "moods": ["serene", "dreamy"],
+    "tags": ["piano", "keys"],
+    "desc": "Grand-piano weight and hammer definition: soft-side bass for round lows, demasking at 3 kHz for key attack without harshness, subtle width and warmth."
+  },
+  "params": {
+    "chmp_bass_gain": 0.45,
+    "chmp_bass_sound": 0.35,
+    "chmp_bass_comp_thresh": -16.0,
+    "chmp_mid_hi_tune": 3000.0,
+    "chmp_process_mix": 0.3,
+    "chmp_lc_eq_freq": 3500.0,
+    "chmp_lc_eq_intensity": 2.0,
+    "chmp_stereo_width": 0.5,
+    "chmp_warmth": 0.2
+  }
+}

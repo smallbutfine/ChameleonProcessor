@@ -1,0 +1,42 @@
+﻿{
+    "schema":  "apc-preset/1.0",
+    "kind":  "preset",
+    "id":  "pre_6518da19-c3cd-4499-acac-f2f1d9a1879a",
+    "name":  "Drum Bus Punch",
+    "author":  "smallbutfine",
+    "created":  "2026-12-25T16:20:00.000Z",
+    "app_version":  "0.1.0",
+    "meta":  {
+                 "category":  "dynamics",
+                 "subcategory":  "compressor",
+                 "axes":  {
+                              "bri":  "bright",
+                              "war":  "neutral",
+                              "agg":  "firm",
+                              "wid":  "narrow",
+                              "dep":  "deep",
+                              "mov":  "static"
+                          },
+                 "moods":  [
+                               "aggressive",
+                               "triumphant"
+                           ],
+                 "tags":  [
+                              "drums",
+                              "bus",
+                              "punch"
+                          ],
+                 "desc":  "Drum-bus glue with kick weight: tight-side bass at high amount with the feed-forward compressor working harder (-12 dB), crack from the 5 kHz demasking network, top lift for cymbal definition."
+             },
+    "params":  {
+                   "chmp_bass_gain":  0.8,
+                   "chmp_bass_sound":  0.75,
+                   "chmp_bass_comp_thresh":  -12.0,
+                   "chmp_mid_hi_tune":  5000.0,
+                   "chmp_process_mix":  0.5,
+                   "chmp_lc_eq_freq":  7000.0,
+                   "chmp_lc_eq_intensity":  5.0,
+                   "chmp_stereo_width":  0.15,
+                   "chmp_warmth":  0.2
+               }
+}

@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor</title>
+<link rel="stylesheet" href="apc-ui/apc-core.css">
+<link rel="stylesheet" href="apc-ui/apc-components.css">
+<link rel="stylesheet" href="apc-ui/apc-widgets.css">
+<link rel="stylesheet" href="apc-ui/apc-viz.css">
+<style>
+  /* ========================================================================
+     ChameleonProcessor — v4 UI on the APC rem-plate system
+     Plate: 60 x 14 cells, 1 rem = 1 cell. Scaling is pure CSS:
+     html font-size = min(100vw/60, 100vh/14) (see .agents/rules/ui-layout-system.md)
+     Vintage hardware: matte black faceplate, white silkscreen, amber accent
+     ======================================================================== */
+  :root {
+    --cols: 60;
+    --rows: 14;
+    --apc-letterbox: #0a0a0a;
+    --surface: #0a0a0a;
+    --plate: #141414;
+    --plate-2: #1c1c1c;
+    --plate-3: #242424;
+    --wash: rgba(255,255,255,.05);
+    --inset: #0e0e0e;
+    --knob: #282828;
+    --rule: #8a8a8a;
+    --rule-2: #2c2c2c;
+    --grip-ink: #6a6a6a;
+    --ink: #f2f2f2;
+    --ink-2: #d0d0d0;
+    --ink-3: #9a9a9a;
+    --accent: #ffb000;
+    --accent-ink: #1a1200;
+    --accent-text: #ffc44d;
+    --ok: #ffb000;
+    --ok-text: #ffc44d;
+    --apc-danger: #e0482d;
+    --apc-danger-text: #ff7a5c;
+    --led-on: #ffb000;
+    --led-off: #2c2c2c;
+    --meter-ok: #ffb000;
+    --meter-warn: #ff7a1a;
+    --meter-clip: #e0482d;
+    --day-meter-face: #0e0e0e;
+    --t-label: max(9px, .5625rem);
+    --font-ui: 'Inter', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { font-size: min(calc(100vw / var(--cols)), calc(100vh / var(--rows))); }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--apc-letterbox);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .apc-plate {
+    position: relative;
+    width: calc(var(--cols) * 1rem);
+    height: calc(var(--rows) * 1rem);
+    background: var(--plate);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ── Sections (cells from Design/v4-ui-map.json) ── */
+  .section {
+    position: absolute;
+    background: var(--plate-2);
+    border: 1px solid var(--rule-2);
+    border-radius: .25rem;
+    padding: .5rem;
+  }
+
+  .section-title {
+    font-size: var(--t-label);
+    font-weight: 600;
+    letter-spacing: .12em;
+    color: var(--ink-2);
+    text-transform: uppercase;
+  }
+
+  .preset-bar {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+  }
+
+  .preset-btn {
+    width: 1.3rem;
+    height: 1.1rem;
+    padding: 0;
+    background: var(--plate-3);
+    border: 1px solid var(--rule-2);
+    border-radius: .2rem;
+    color: var(--ink-2);
+    font-size: .8rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .preset-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+
+  #preset-name {
+    min-width: 8.5rem;
+    text-align: center;
+    font-size: var(--t-label);
+    letter-spacing: .1em;
+    color: var(--ink-2);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  #brand {
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--ink);
+    font-size: var(--t-label);
+    text-transform: uppercase;
+    padding: .35rem .5rem;
+  }
+
+  #version {
+    position: absolute;
+    font-size: var(--t-label);
+    color: var(--ink-3);
+    text-align: right;
+  }
+
+  /* ── Knobs (round dials, 1 rem = 1 cell) ── */
+  .knob-wrap {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .3rem;
+    outline: none;
+    cursor: ns-resize;
+    touch-action: none;
+  }
+
+  .knob-wrap:focus-visible { outline: 1px solid var(--accent); outline-offset: .15rem; }
+
+  .knob {
+    position: relative;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex: none;
+    background: linear-gradient(180deg, var(--plate-2), var(--knob));
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+  }
+
+  .knob-arc {
+    position: absolute;
+    inset: -.22rem;
+    border: .14rem solid transparent;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    transform: rotate(var(--knob-arc-angle, -140deg));
+    pointer-events: none;
+  }
+
+  .knob-pointer {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--knob-angle, 0deg));
+    pointer-events: none;
+  }
+
+  .knob-pointer::before {
+    content: '';
+    position: absolute;
+    left: calc(50% - .06rem);
+    top: .18rem;
+    width: .12rem;
+    height: .6rem;
+    border-radius: .06rem;
+    background: var(--ink);
+  }
+
+  .knob-wrap:hover .knob { border-color: var(--ink-2); }
+  .knob-wrap:active .knob { border-color: var(--accent); }
+
+  .knob-label {
+    font-size: .5rem;
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    text-align: center;
+    white-space: nowrap;
+    max-width: 4.4rem;
+  }
+
+  .knob-value {
+    font-size: var(--t-label);
+    color: var(--ink-3);
+    text-align: center;
+  }
+
+  /* ── Bypass switch ── */
+  .bypass-wrap {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .bypass-wrap:focus-visible { outline: 1px solid var(--accent); outline-offset: .15rem; }
+
+  .psw {
+    position: relative;
+    width: 2rem;
+    height: 1rem;
+    background: var(--plate-3);
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
+    touch-action: none;
+  }
+
+  .psw-thumb {
+    position: absolute;
+    top: .09rem;
+    left: .09rem;
+    width: .8rem;
+    height: .8rem;
+    background: var(--led-off);
+    border-radius: 50%;
+    transition: transform .15s, background .15s;
+  }
+
+  .psw.on { border-color: var(--accent); background: var(--accent-ink); }
+  .psw.on .psw-thumb {
+    transform: translateX(1rem);
+    background: var(--led-on);
+    box-shadow: 0 0 .5rem var(--accent);
+  }
+
+  /* ── VU meters ── */
+  .vu-meter {
+    position: absolute;
+    background: var(--day-meter-face);
+    border: 1px solid var(--rule-2);
+    border-radius: .25rem;
+    overflow: hidden;
+  }
+
+  .vu-meter canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .vu-label {
+    display: none; /* canvas draws the CHANNEL caption */
+    position: absolute;
+    top: .25rem;
+    left: .35rem;
+    font-size: var(--t-label);
+    color: var(--ink-2);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    pointer-events: none;
+  }
+
+  .vu-clip {
+    position: absolute;
+    top: .35rem;
+    right: .35rem;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--led-off);
+    border: 1px solid var(--rule);
+    pointer-events: none;
+  }
+
+  .vu-clip.lit { background: var(--apc-danger); box-shadow: 0 0 .4rem var(--apc-danger); }
+
+  /* ── Corner gripper (>= 2.5 cell hit area) ── */
+  .apc-grip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    cursor: nwse-resize;
+    touch-action: none;
+  }
+
+  .apc-grip::before,
+  .apc-grip::after {
+    content: '';
+    position: absolute;
+    background: var(--grip-ink);
+    width: .9rem;
+    height: .14rem;
+    transform-origin: center;
+  }
+
+  .apc-grip::before { bottom: .45rem; right: .3rem; transform: rotate(-45deg); }
+  .apc-grip::after  { bottom: .8rem;  right: .3rem; transform: rotate(-45deg); width: .55rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .psw-thumb { transition: none; }
+  }
+
+  /* ── Preset browser (kit): theme pinning + compact sizing ────────────
+     The kit chrome follows the OS colour scheme (ux.theme = follow-os) and
+     switches to its light "day" theme when the host is in light mode. This
+     plugin is a black-face unit with no light variant: pin the tokens the
+     day theme would flip and keep native scrollbars / select popups dark.
+     These come after the kit stylesheets, so they win the cascade. */
+  :root {
+    color-scheme: dark;
+    --apc-overlay: rgba(4, 12, 17, .62);
+    --apc-shadow-pop: 0 10px 30px rgba(4, 12, 17, .62);
+    --sh-raised: 0 1px 2px rgba(4, 12, 17, .55);
+    --sh-recess: inset 0 1px 0 rgba(255, 255, 255, .05);
+    --sh-knob: 0 3px 7px rgba(4, 12, 17, .55), inset 0 1px 0 rgba(255, 255, 255, .16);
+    --halo: rgba(255, 176, 0, .24);
+  }
+
+  /* Compact browser for the 60x14 strip: stock sheet chrome and 1.5rem
+     rows leave only ~3 of 17 presets visible in the 92vh-capped sheet.
+     The list is virtual, so the row height is measured from these rules. */
+  .apc-pb-sheet--wide { width: min(40rem, 92vw); }
+  /* Strip the fat "PRESETS" caption: Esc and clicking the preset name
+     both close the sheet, so the head is pure space cost. Scoped to the
+     wide browser sheet only — Save As/Import keep their titles. */
+  .apc-pb-sheet--wide .apc-kb-sheet__head { display: none; }
+  .apc-kb-sheet__body { padding: .35rem; }
+  .apc-pb { gap: .2rem; }
+  .apc-pb__top { gap: .2rem; }
+  .apc-pb__actions { gap: .15rem; }
+  .apc-pb__actions .apc-kb-btn { min-height: 1.1rem; padding: .1rem .35rem; }
+  /* The metadata filter chips (category/mood/genre/tag/axes) wrap to two
+     rows and eat a third of the sheet. This library is flat — one category,
+     17 presets — so search + pack scopes cover it. Remove this line to get
+     the filter bar back. */
+  .apc-pb__filters { display: none; }
+  .apc-pb__row { height: 1.25rem; }
+  /* Whole rows only: a fixed 6-row window beats flex:1, which always
+     leaves a half-cut row at the fold. */
+  .apc-pb__list { flex: 0 0 auto; height: calc(6 * 1.25rem); min-height: 0; }
+  .apc-pb__foot { padding: .15rem .2rem 0; }
+</style>
+</head>
+<body>
+<div class="apc-plate" id="plate">
+  <!-- Mast (map: x .5 y .25 w 59 h 2) -->
+  <div class="section mast" data-section="mast" style="left:.5rem;top:.25rem;width:59rem;height:2rem;background:var(--surface);">
+    <div id="brand">CHAMELEON PROCESSOR</div>
+  </div>
+  <div id="version" style="left:50rem;top:.75rem;width:7rem;height:1rem;">v0.1.0</div>
+  <div class="preset-bar" id="preset-chip-host" style="left:19rem;top:.45rem;width:22rem;height:1.3rem;"></div>
+
+  <!-- Sections (map cells) -->
+  <div class="section bass" data-section="bass" style="left:.5rem;top:3rem;width:14rem;height:10rem;">
+    <div class="section-title">BASS</div>
+  </div>
+  <div class="section midhi" data-section="midhi" style="left:15.5rem;top:3rem;width:10rem;height:10rem;">
+    <div class="section-title">MID-HI</div>
+  </div>
+  <div class="section sparkle lceq" data-section="lceq" style="left:26.5rem;top:3rem;width:10rem;height:10rem;">
+    <div class="section-title">SPARKLE</div>
+  </div>
+  <div class="section stereo" data-section="stereo" style="left:37.5rem;top:3rem;width:6rem;height:10rem;">
+    <div class="section-title">STEREO</div>
+  </div>
+  <div class="section output out" data-section="out" style="left:44.5rem;top:3rem;width:15rem;height:10rem;">
+    <div class="section-title">OUTPUT</div>
+  </div>
+
+  <!-- Knob controls (map cells w3 h4 @ y5.5) -->
+  <div class="knob-wrap" data-param="chmp_bass_gain" tabindex="0" role="slider" aria-label="Bass Gain"
+       style="left:1rem;top:6.25rem;width:3rem;height:4rem;">
+    <div class="knob" id="knob-bass_gain"><div class="knob-arc" id="arc-bass_gain"></div><div class="knob-pointer"></div></div>
+    <div class="knob-label">GAIN</div>
+    <div class="knob-value" id="val-bass_gain"></div>
+  </div>
+  <div class="knob-wrap" data-param="chmp_bass_sound" tabindex="0" role="slider" aria-label="Bass Sound"
+       style="left:5.75rem;top:6.25rem;width:3rem;height:4rem;">
+    <div class="knob" id="knob-bass_sound"><div class="knob-arc" id="arc-bass_sound"></div><div class="knob-pointer"></div></div>
+    <div class="knob-label">SOFT/TIGHT</div>
+    <div class="knob-value" id="val-bass_sound"></div>
+  </div>
+  <div class="knob-wrap" data-param="chmp_bass_comp_thresh" tabindex="0" role="slider" aria-label="Bass Comp Thresh"
+       style="left:10.5rem;top:6.25rem;width:3rem;height:4rem;">
+    <div class="knob" id="knob-bass_comp_thresh"><div class="knob-arc" id="arc-bass_comp_thresh"></div><div class="knob-pointer"></div></div>
+    <div class="knob-label">COMP THRESH</div>
+    <div class="knob-value" id="val-bass_comp_thresh"></div>
+  </div>
+  <div class="knob-wrap" data-param="chmp_mid_hi_tune" tabindex="0" role="slider" aria-label="Mid-Hi Tune"
+       style="left:16.25rem;top:6.25rem;width:3rem;height:4rem;">
+    <div class="knob" id="knob-mid_hi_tune"><div class="knob-arc" id="arc-mid_hi_tune"></div><div class="knob-pointer"></div></div>
+    <div class="knob-label">TUNE</div>
+    <div class="knob-value" id="val-mid_hi_tune"></div>
+  </div>
+  <div class="knob-wrap" data-param="chmp_process_mix" tabindex="0" role="slider" aria-label="Process Mix"
+       style="left:21.25rem;top:6.25rem;width:3rem;height:4rem;">
+    <div class="knob" id="knob-process_mix"><div class="knob-arc" id="arc-process_mix"></div><div class="knob-pointer"></div></div>
+    <div class="knob-label">PROCESS</div>
+    <div class="knob-value" id="val-process_mix"></div>
+  </div>
+  <div class="knob-wrap" data-param="chmp_lc_eq_freq" tabindex="0" role="slider" aria-label="LC-EQ Freq"
+       style="left:27.25rem;top:6.25rem;width:3rem;height:4rem;">
+    <div class="knob" id="knob-lc_eq_freq"><div class="knob-arc" id="arc-lc_eq_freq"></div><div class="knob-pointer"></div></div>
+    <div class="knob-label">FREQ</div>
+    <div class="knob-value" id="val-lc_eq_freq"></div>
+  </div>
+  <div class="knob-wrap" data-param="chmp_lc_eq_intensity" tabindex="0" role="slider" aria-label="LC-EQ Intensity"
+       style="left:32.25rem;top:6.25rem;width:3rem;height:4rem;">
+    <div class="knob" id="knob-lc_eq_intensity"><div class="knob-arc" id="arc-lc_eq_intensity"></div><div class="knob-pointer"></div></div>
+    <div class="knob-label">INTENSITY</div>
+    <div class="knob-value" id="val-lc_eq_intensity"></div>
+  </div>
+  <div class="knob-wrap" data-param="chmp_stereo_width" tabindex="0" role="slider" aria-label="Stereo Width"
+       style="left:38.75rem;top:6.25rem;width:3rem;height:4rem;">
+    <div class="knob" id="knob-stereo_width"><div class="knob-arc" id="arc-stereo_width"></div><div class="knob-pointer"></div></div>
+    <div class="knob-label">WIDTH</div>
+    <div class="knob-value" id="val-stereo_width"></div>
+  </div>
+
+  <!-- Bypass (map: x50 y4.75 w3 h2) -->
+  <div class="bypass-wrap" data-param="chmp_bypass" tabindex="0" role="switch" aria-checked="false" aria-label="Bypass"
+       style="left:50rem;top:4.75rem;width:3rem;height:2rem;">
+    <div class="psw" id="psw-bypass"><div class="psw-thumb"></div></div>
+    <div class="knob-label">BYPASS</div>
+  </div>
+
+  <!-- Warmth control (map: x54.5 y4 w3 h4, OUTPUT section, right of BYPASS) -->
+  <div class="knob-wrap" data-param="chmp_warmth" tabindex="0" role="slider" aria-label="Warmth"
+       style="left:54.5rem;top:3.5rem;width:3rem;height:4rem;">
+    <div class="knob" id="knob-warmth"><div class="knob-arc" id="arc-warmth"></div><div class="knob-pointer"></div></div>
+    <div class="knob-label">WARMTH</div>
+    <div class="knob-value" id="val-warmth"></div>
+  </div>
+
+  <!-- VU meters (map canvases: meter_in x45 y8.75 w6 h3, meter_out x52 y8.75 w6 h3) -->
+  <div class="vu-meter" style="left:45rem;top:9.25rem;width:6rem;height:3rem;">
+    <canvas id="meter_in" role="img" aria-label="Input level meter"></canvas>
+    <div class="vu-label">IN</div>
+    <div class="vu-clip" id="clip-in"></div>
+  </div>
+  <div class="vu-meter" style="left:52rem;top:9.25rem;width:6rem;height:3rem;">
+    <canvas id="meter_out" role="img" aria-label="Output level meter"></canvas>
+    <div class="vu-label">OUT</div>
+    <div class="vu-clip" id="clip-out"></div>
+  </div>
+
+  <div class="apc-grip" id="corner-grip" title="Drag to resize"></div>
+</div>
+
+<script>
+/* Browser-test fallback: only installed when JUCE WebBrowserComponent
+   has not provided window.__JUCE__. Mirrors the slider relay protocol
+   locally so knobs/VU can be exercised in a plain browser. */
+if (!window.__JUCE__) {
+  var __specs = {
+    chmp_bass_gain:       { min: 0,    max: 1,     skew: 1,   def: 0.4 },
+    chmp_bass_sound:      { min: 0,    max: 1,     skew: 1,   def: 0.5 },
+    chmp_bass_comp_thresh:{ min: -30,  max: 0,     skew: 1,   def: -15 },
+    chmp_mid_hi_tune:     { min: 1000, max: 10000, skew: 0.3, def: 3500 },
+    chmp_process_mix:     { min: 0,    max: 1,     skew: 1,   def: 0.35 },
+    chmp_lc_eq_freq:      { min: 2000, max: 12000, skew: 0.3, def: 4000 },
+    chmp_lc_eq_intensity: { min: 0,    max: 12,    skew: 1,   def: 3 },
+    chmp_stereo_width:    { min: 0,    max: 1,     skew: 1,   def: 0.3 },
+    chmp_bypass:          { min: 0,    max: 1,     skew: 1,   def: 0 },
+    chmp_warmth:          { min: 0,    max: 1,     skew: 1,   def: 0 }
+  };
+  var __handlers = {};
+  var __dispatch = function (id, obj) {
+    (__handlers[id] || []).forEach(function (fn) { try { fn(obj); } catch (e) {} });
+  };
+  window.__JUCE__ = {
+    backend: {
+      addEventListener: function (id, fn) { (__handlers[id] = __handlers[id] || []).push(fn); },
+      emitEvent: function (id, obj) {
+        if (id.indexOf('__juce__slider') === 0 && obj) {
+          if (obj.eventType === 'requestInitialUpdate') {
+            var name = id.slice('__juce__slider'.length);
+            var s = __specs[name];
+            if (s) {
+              __dispatch(id, { eventType: 'propertiesChanged', start: s.min, end: s.max, skew: s.skew, name: name, label: name, numSteps: 100, interval: 0, parameterIndex: 0 });
+              __dispatch(id, { eventType: 'valueChanged', value: s.def });
+            }
+          } else if (obj.eventType === 'valueChanged') {
+            __dispatch(id, obj);
+          }
+        } else if (id === '__juce__invoke' && obj) {
+          setTimeout(function () { __dispatch('__juce__complete', { promiseId: obj.resultId, result: undefined }); }, 0);
+        }
+      }
+    },
+    initialisationData: {
+      __juce__functions: ['setUiScale', 'resizeGripStart', 'resizeGrip', 'resizeGripEnd', 'getUiPrefs'],
+      __juce__sliders: Object.keys(__specs),
+      __juce__toggles: [],
+      __juce__comboBoxes: [],
+      __juce__platform: []
+    }
+  };
+}
+</script>
+
+<script>
+/*!
+  ==============================================================================
+
+   This file is part of the JUCE framework.
+   Copyright (c) Raw Material Software Limited
+
+   JUCE is an open source framework subject to commercial or open source
+   licensing.
+
+   By downloading, installing, or using the JUCE framework, or combining the
+   JUCE framework with any other source code, object code, content or any other
+   copyrightable work, you agree to the terms of the JUCE End User Licence
+   Agreement, and all incorporated terms including the JUCE Privacy Policy and
+   the JUCE Website Terms of Service, as applicable, which will bind you. If you
+   do not agree to the terms of these agreements, we will not license the JUCE
+   framework to you, and you must discontinue the installation or download
+   process and cease use of the JUCE framework.
+
+   JUCE End User Licence Agreement: https://juce.com/legal/juce-9-licence/
+   JUCE Privacy Policy: https://juce.com/juce-privacy-policy
+   JUCE Website Terms of Service: https://juce.com/juce-website-terms-of-service/
+
+   Or:
+
+   You may also use this code under the terms of the AGPLv3:
+   https://www.gnu.org/licenses/agpl-3.0.en.html
+
+   THE JUCE FRAMEWORK IS PROVIDED "AS IS" WITHOUT ANY WARRANTY, AND ALL
+   WARRANTIES, WHETHER EXPRESSED OR IMPLIED, INCLUDING WARRANTY OF
+   MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE, ARE DISCLAIMED.
+
+  ==============================================================================
+*/
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __typeError = (msg) => {
+  throw TypeError(msg);
+};
+var __objRest = (source, exclude) => {
+  var target = {};
+  for (var prop in source)
+    if (__hasOwnProp.call(source, prop) && exclude.indexOf(prop) < 0)
+      target[prop] = source[prop];
+  if (source != null && __getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(source)) {
+      if (exclude.indexOf(prop) < 0 && __propIsEnum.call(source, prop))
+        target[prop] = source[prop];
+    }
+  return target;
+};
+var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);
+var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
+
+// src/check_native_interop.ts
+var JuceInitialisationData = class {
+  constructor() {
+    this.__juce__platform = [];
+    this.__juce__functions = [];
+    this.__juce__registeredGlobalEventIds = [];
+    this.__juce__sliders = [];
+    this.__juce__toggles = [];
+    this.__juce__comboBoxes = [];
+  }
+};
+var ListenerList = class {
+  constructor() {
+    this.listeners = /* @__PURE__ */ new Map();
+    this.listenerId = 0;
+  }
+  addListener(fn) {
+    const newListenerId = this.listenerId++;
+    this.listeners.set(newListenerId, fn);
+    return newListenerId;
+  }
+  removeListener(id) {
+    if (this.listeners.has(id)) {
+      this.listeners.delete(id);
+    }
+  }
+  callListeners(payload) {
+    for (const [, value] of this.listeners) {
+      value(payload);
+    }
+  }
+};
+var EventListenerList = class {
+  constructor() {
+    this.eventListeners = /* @__PURE__ */ new Map();
+  }
+  addEventListener(eventId, fn) {
+    let list = this.eventListeners.get(eventId);
+    if (!list) {
+      list = new ListenerList();
+      this.eventListeners.set(eventId, list);
+    }
+    const id = list.addListener(fn);
+    return [eventId, id];
+  }
+  removeEventListener([eventId, id]) {
+    var _a;
+    (_a = this.eventListeners.get(eventId)) == null ? void 0 : _a.removeListener(id);
+  }
+  emitEvent(eventId, object) {
+    var _a;
+    (_a = this.eventListeners.get(eventId)) == null ? void 0 : _a.callListeners(object);
+  }
+};
+var Backend = class {
+  constructor() {
+    this.listeners = new EventListenerList();
+  }
+  /**
+   * Registers a function to listen to events emitted by the backend. The backend can
+   * emit such events by calling WebBrowserComponent::emitEventIfBrowserIsVisible.
+   *
+   * @param eventId The identifier of the emitted event.
+   * @param fn      The function to be called when the event is received.
+   */
+  addEventListener(eventId, fn) {
+    return this.listeners.addEventListener(eventId, fn);
+  }
+  removeEventListener(handle) {
+    this.listeners.removeEventListener(handle);
+  }
+  /**
+   * Sends an event from the frontend to the native backend.
+   *
+   * @param eventId The identifier of the event to emit.
+   * @param object  The payload to send along with the event.
+   */
+  emitEvent(eventId, object) {
+    window.__JUCE__.postMessage(
+      JSON.stringify({ eventId, payload: object })
+    );
+  }
+  /**
+   * Internal function called by the JUCE backend implementation.
+   *
+   * User Javascript code running inside the WebView should not call this
+   * function.
+   *
+   * @param eventId The identifier of the event to emit.
+   * @param object  The JSON-encoded payload to send along with the event.
+   */
+  emitByBackend(eventId, object) {
+    this.listeners.emitEvent(eventId, JSON.parse(object));
+  }
+};
+if (typeof window.__JUCE__ !== "undefined" && typeof window.__JUCE__.getAndroidUserScripts !== "undefined" && typeof window.inAndroidUserScriptEval === "undefined") {
+  window.inAndroidUserScriptEval = true;
+  (0, eval)(window.__JUCE__.getAndroidUserScripts());
+  delete window.inAndroidUserScriptEval;
+}
+if (typeof window.__JUCE__ === "undefined") {
+  console.warn(
+    "The 'window.__JUCE__' object is undefined. Native integration features will not work. Defining a placeholder 'window.__JUCE__' object."
+  );
+  window.__JUCE__ = {};
+}
+if (typeof window.__JUCE__.postMessage === "undefined") {
+  window.__JUCE__.postMessage = function() {
+  };
+}
+if (typeof window.__JUCE__.initialisationData === "undefined") {
+  window.__JUCE__.initialisationData = new JuceInitialisationData();
+}
+if (typeof window.__JUCE__.backend === "undefined") {
+  window.__JUCE__.backend = new Backend();
+}
+
+// src/index.ts
+var PromiseHandler = class {
+  constructor() {
+    this.lastPromiseId = 0;
+    this.promises = /* @__PURE__ */ new Map();
+    window.__JUCE__.backend.addEventListener("__juce__complete", (payload) => {
+      const { promiseId, result } = payload;
+      const entry = this.promises.get(promiseId);
+      if (entry) {
+        entry.resolve(result);
+        this.promises.delete(promiseId);
+      }
+    });
+  }
+  createPromise() {
+    const promiseId = this.lastPromiseId++;
+    const result = new Promise((resolve, reject) => {
+      this.promises.set(promiseId, { resolve, reject });
+    });
+    return [promiseId, result];
+  }
+};
+var promiseHandler = new PromiseHandler();
+function getNativeFunction(name) {
+  if (!window.__JUCE__.initialisationData.__juce__functions.includes(name))
+    console.warn(
+      `Creating native function binding for '${name}', which is unknown to the backend`
+    );
+  const f = (...args) => {
+    const [promiseId, result] = promiseHandler.createPromise();
+    window.__JUCE__.backend.emitEvent("__juce__invoke", {
+      name,
+      params: args,
+      resultId: promiseId
+    });
+    return result;
+  };
+  return f;
+}
+var versionCheckFunctionName = "__juce__reportJuceFrameworkWebViewVersion";
+if (window.__JUCE__.initialisationData.__juce__functions.includes(
+  versionCheckFunctionName
+)) {
+  getNativeFunction(versionCheckFunctionName)(
+    "1.0.0"
+  ).then((backendVersion) => {
+    if (backendVersion !== "1.0.0") {
+      console.warn(
+        `The backend expected a @juce-framework/webview version of ${backendVersion}, but got ${"1.0.0"}. You should use matching backend and frontend versions.`
+      );
+    }
+  });
+}
+var ListenerList2 = class {
+  constructor() {
+    this.listeners = /* @__PURE__ */ new Map();
+    this.listenerId = 0;
+  }
+  addListener(fn) {
+    const newListenerId = this.listenerId++;
+    this.listeners.set(newListenerId, fn);
+    return newListenerId;
+  }
+  removeListener(id) {
+    if (this.listeners.has(id)) {
+      this.listeners.delete(id);
+    }
+  }
+  callListeners() {
+    for (const [, value] of this.listeners) {
+      value();
+    }
+  }
+};
+var BasicControl_valueChangedEventId = "valueChanged";
+var BasicControl_propertiesChangedId = "propertiesChanged";
+var SliderControl_sliderDragStartedEventId = "sliderDragStarted";
+var SliderControl_sliderDragEndedEventId = "sliderDragEnded";
+var SliderState = class {
+  constructor(name) {
+    this.scaledValue = 0;
+    this.properties = {
+      start: 0,
+      end: 1,
+      skew: 1,
+      name: "",
+      label: "",
+      numSteps: 100,
+      interval: 0,
+      parameterIndex: -1
+    };
+    this.valueChangedEvent = new ListenerList2();
+    this.propertiesChangedEvent = new ListenerList2();
+    if (!window.__JUCE__.initialisationData.__juce__sliders.includes(name))
+      console.warn(
+        "Creating SliderState for '" + name + "', which is unknown to the backend"
+      );
+    this.name = name;
+    this.identifier = "__juce__slider" + this.name;
+    window.__JUCE__.backend.addEventListener(
+      this.identifier,
+      (event) => this.handleEvent(event)
+    );
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: "requestInitialUpdate"
+    });
+  }
+  /**
+   * Sets the normalised value of the corresponding backend parameter. This value is always in the
+   * [0, 1] range (inclusive).
+   *
+   * The meaning of this range is the same as in the case of
+   * AudioProcessorParameter::getValue() (C++).
+   *
+   * @param {String} name
+   */
+  setNormalisedValue(newValue) {
+    this.scaledValue = this.snapToLegalValue(
+      this.normalisedToScaledValue(newValue)
+    );
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: BasicControl_valueChangedEventId,
+      value: this.scaledValue
+    });
+  }
+  /**
+   * This function should be called first thing when the user starts interacting with the slider.
+   */
+  sliderDragStarted() {
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: SliderControl_sliderDragStartedEventId
+    });
+  }
+  /**
+   * This function should be called when the user finished the interaction with the slider.
+   */
+  sliderDragEnded() {
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: SliderControl_sliderDragEndedEventId
+    });
+  }
+  /** Internal. */
+  handleEvent(event) {
+    const e = event;
+    if (e.eventType === BasicControl_valueChangedEventId) {
+      this.scaledValue = e.value;
+      this.valueChangedEvent.callListeners();
+    }
+    if (e.eventType === BasicControl_propertiesChangedId) {
+      let _a = e, { eventType: _ } = _a, rest = __objRest(_a, ["eventType"]);
+      this.properties = rest;
+      this.propertiesChangedEvent.callListeners();
+    }
+  }
+  /**
+   * Returns the scaled value of the parameter. This corresponds to the return value of
+   * NormalisableRange::convertFrom0to1() (C++). This value will differ from a linear
+   * [0, 1] range if a non-default NormalisableRange was set for the parameter.
+   */
+  getScaledValue() {
+    return this.scaledValue;
+  }
+  /**
+   * Returns the normalised value of the corresponding backend parameter. This value is always in the
+   * [0, 1] range (inclusive).
+   *
+   * The meaning of this range is the same as in the case of
+   * AudioProcessorParameter::getValue() (C++).
+   *
+   * @param {String} name
+   */
+  getNormalisedValue() {
+    return Math.pow(
+      (this.scaledValue - this.properties.start) / (this.properties.end - this.properties.start),
+      this.properties.skew
+    );
+  }
+  /** Internal. */
+  normalisedToScaledValue(normalisedValue) {
+    return Math.pow(normalisedValue, 1 / this.properties.skew) * (this.properties.end - this.properties.start) + this.properties.start;
+  }
+  /** Internal. */
+  snapToLegalValue(value) {
+    const interval = this.properties.interval;
+    if (interval == 0) return value;
+    const start = this.properties.start;
+    const clamp = (val, min = 0, max = 1) => Math.max(min, Math.min(max, val));
+    return clamp(
+      start + interval * Math.floor((value - start) / interval + 0.5),
+      this.properties.start,
+      this.properties.end
+    );
+  }
+};
+var sliderStates = /* @__PURE__ */ new Map();
+for (const sliderName of window.__JUCE__.initialisationData.__juce__sliders)
+  sliderStates.set(sliderName, new SliderState(sliderName));
+function getSliderState(name) {
+  let state = sliderStates.get(name);
+  if (!state) {
+    state = new SliderState(name);
+    sliderStates.set(name, state);
+  }
+  return state;
+}
+var ToggleState = class {
+  constructor(name) {
+    this.value = false;
+    this.properties = {
+      name: "",
+      parameterIndex: -1
+    };
+    this.valueChangedEvent = new ListenerList2();
+    this.propertiesChangedEvent = new ListenerList2();
+    if (!window.__JUCE__.initialisationData.__juce__toggles.includes(name))
+      console.warn(
+        "Creating ToggleState for '" + name + "', which is unknown to the backend"
+      );
+    this.name = name;
+    this.identifier = "__juce__toggle" + this.name;
+    window.__JUCE__.backend.addEventListener(
+      this.identifier,
+      (event) => this.handleEvent(event)
+    );
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: "requestInitialUpdate"
+    });
+  }
+  /** Returns the value corresponding to the associated WebToggleRelay's (C++) state. */
+  getValue() {
+    return this.value;
+  }
+  /** Informs the backend to change the associated WebToggleRelay's (C++) state. */
+  setValue(newValue) {
+    this.value = newValue;
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: BasicControl_valueChangedEventId,
+      value: this.value
+    });
+  }
+  /** Internal. */
+  handleEvent(event) {
+    const e = event;
+    if (e.eventType == BasicControl_valueChangedEventId) {
+      this.value = e.value;
+      this.valueChangedEvent.callListeners();
+    }
+    if (e.eventType == BasicControl_propertiesChangedId) {
+      let _a = e, { eventType: _ } = _a, rest = __objRest(_a, ["eventType"]);
+      this.properties = rest;
+      this.propertiesChangedEvent.callListeners();
+    }
+  }
+};
+var toggleStates = /* @__PURE__ */ new Map();
+for (const name of window.__JUCE__.initialisationData.__juce__toggles)
+  toggleStates.set(name, new ToggleState(name));
+function getToggleState(name) {
+  let state = toggleStates.get(name);
+  if (!state) {
+    state = new ToggleState(name);
+    toggleStates.set(name, state);
+  }
+  return state;
+}
+var ComboBoxState = class {
+  constructor(name) {
+    this.value = 0;
+    this.properties = {
+      name: "",
+      parameterIndex: -1,
+      choices: []
+    };
+    this.valueChangedEvent = new ListenerList2();
+    this.propertiesChangedEvent = new ListenerList2();
+    if (!window.__JUCE__.initialisationData.__juce__comboBoxes.includes(name))
+      console.warn(
+        "Creating ComboBoxState for '" + name + "', which is unknown to the backend"
+      );
+    this.name = name;
+    this.identifier = "__juce__comboBox" + this.name;
+    window.__JUCE__.backend.addEventListener(
+      this.identifier,
+      (event) => this.handleEvent(event)
+    );
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: "requestInitialUpdate"
+    });
+  }
+  /**
+   * Returns the value corresponding to the associated WebComboBoxRelay's (C++) state.
+   *
+   * This is an index identifying which element of the properties.choices array is currently
+   * selected.
+   */
+  getChoiceIndex() {
+    return Math.round(this.value * (this.properties.choices.length - 1));
+  }
+  /**
+   * Informs the backend to change the associated WebComboBoxRelay's (C++) state.
+   *
+   * This should be called with the index identifying the selected element from the
+   * properties.choices array.
+   */
+  setChoiceIndex(index) {
+    const numItems = this.properties.choices.length;
+    this.value = numItems > 1 ? index / (numItems - 1) : 0;
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: BasicControl_valueChangedEventId,
+      value: this.value
+    });
+  }
+  /** Internal. */
+  handleEvent(event) {
+    const e = event;
+    if (e.eventType == BasicControl_valueChangedEventId) {
+      this.value = e.value;
+      this.valueChangedEvent.callListeners();
+    }
+    if (e.eventType == BasicControl_propertiesChangedId) {
+      let _a = e, { eventType: _ } = _a, rest = __objRest(_a, ["eventType"]);
+      this.properties = rest;
+      this.propertiesChangedEvent.callListeners();
+    }
+  }
+};
+var comboBoxStates = /* @__PURE__ */ new Map();
+for (const name of window.__JUCE__.initialisationData.__juce__comboBoxes)
+  comboBoxStates.set(name, new ComboBoxState(name));
+function getComboBoxState(name) {
+  let state = comboBoxStates.get(name);
+  if (!state) {
+    state = new ComboBoxState(name);
+    comboBoxStates.set(name, state);
+  }
+  return state;
+}
+function getBackendResourceAddress(path) {
+  const platform = window.__JUCE__.initialisationData.__juce__platform.length > 0 ? window.__JUCE__.initialisationData.__juce__platform[0] : "";
+  if (platform == "windows" || platform == "android")
+    return "https://juce.backend/" + path;
+  if (platform == "macos" || platform == "ios" || platform == "linux")
+    return "juce://juce.backend/" + path;
+  console.warn(
+    "getBackendResourceAddress() called, but no JUCE native backend is detected."
+  );
+  return path;
+}
+var _ControlParameterIndexUpdater_instances, getControlParameterIndex_fn;
+var ControlParameterIndexUpdater = class {
+  constructor(controlParameterIndexAnnotation) {
+    __privateAdd(this, _ControlParameterIndexUpdater_instances);
+    this.lastElement = null;
+    this.lastControlParameterIndex = -1;
+    this.controlParameterIndexAnnotation = controlParameterIndexAnnotation;
+  }
+  handleMouseMove(event) {
+    const currentElement = document.elementFromPoint(
+      event.clientX,
+      event.clientY
+    );
+    if (currentElement === this.lastElement) return;
+    this.lastElement = currentElement;
+    let controlParameterIndex = -1;
+    if (currentElement !== null)
+      controlParameterIndex = __privateMethod(this, _ControlParameterIndexUpdater_instances, getControlParameterIndex_fn).call(this, currentElement);
+    if (controlParameterIndex === this.lastControlParameterIndex) return;
+    this.lastControlParameterIndex = controlParameterIndex;
+    window.__JUCE__.backend.emitEvent(
+      "__juce__controlParameterIndexChanged",
+      controlParameterIndex
+    );
+  }
+};
+_ControlParameterIndexUpdater_instances = new WeakSet();
+//==============================================================================
+getControlParameterIndex_fn = function(element) {
+  const isValidNonRootElement = (e) => {
+    return e !== null && e !== document.documentElement;
+  };
+  while (isValidNonRootElement(element)) {
+    if (element.hasAttribute(this.controlParameterIndexAnnotation)) {
+      const attribute = element.getAttribute(
+        this.controlParameterIndexAnnotation
+      );
+      const attributeValue = Number(attribute);
+      if (attribute === null || Number.isNaN(attributeValue)) {
+        console.error(
+          `Expected the "${this.controlParameterIndexAnnotation}" attribute to be a number,
+             got "${attributeValue}". You should set this attribute to the parameterIndex member
+             of the corresponding SliderState, ToggleState or ComboBoxState object's properties.`
+        );
+        return -1;
+      }
+      return attributeValue;
+    }
+    element = element.parentElement;
+  }
+  return -1;
+};
+window.Juce = { ControlParameterIndexUpdater, getBackendResourceAddress, getComboBoxState, getNativeFunction, getSliderState, getToggleState };
+</script>
+
+<!-- APC_KIT_SCRIPTS -->
+
+<script>
+(function () {
+  'use strict';
+
+  var METER_HZ = 30;
+
+  /* Real parameter ranges/defaults (mirrors PluginProcessor.cpp createParameterLayout) */
+  var params = {
+    chmp_bass_gain:       { min: 0,    max: 1,     def: 0.4,  format: function (v) { return v.toFixed(2); } },
+    chmp_bass_sound:      { min: 0,    max: 1,     def: 0.5,  format: function (v) { return v.toFixed(2); } },
+    chmp_bass_comp_thresh:{ min: -30,  max: 0,     def: -15,  format: function (v) { return v.toFixed(0) + ' dB'; } },
+    chmp_mid_hi_tune:     { min: 1000, max: 10000, def: 3500, format: function (v) { return (v / 1000).toFixed(1) + ' kHz'; } },
+    chmp_process_mix:     { min: 0,    max: 1,     def: 0.35, format: function (v) { return v.toFixed(2); } },
+    chmp_lc_eq_freq:      { min: 2000, max: 12000, def: 4000, format: function (v) { return (v / 1000).toFixed(0) + ' kHz'; } },
+    chmp_lc_eq_intensity: { min: 0,    max: 12,    def: 3,    format: function (v) { return v.toFixed(0) + ' dB'; } },
+    chmp_stereo_width:    { min: 0,    max: 1,     def: 0.3,  format: function (v) { return v.toFixed(2); } },
+    chmp_bypass:          { min: 0,    max: 1,     def: 0,    format: function (v) { return v > 0.5 ? 'ON' : 'OFF'; } },
+    chmp_warmth:          { min: 0,    max: 1,     def: 0,    format: function (v) { return v.toFixed(2); } }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp01 = function (v) { return Math.max(0, Math.min(1, v)); };
+
+  /* ── Knobs ── */
+  document.querySelectorAll('.knob-wrap').forEach(function (wrap) {
+    var paramId = wrap.getAttribute('data-param');
+    var spec = params[paramId];
+    var knob = wrap.querySelector('.knob');
+    var arc = wrap.querySelector('.knob-arc');
+    var pointer = wrap.querySelector('.knob-pointer');
+    var valEl = wrap.querySelector('.knob-value');
+    var state = window.Juce.getSliderState(paramId);
+
+    function render () {
+      var norm = clamp01(state.getNormalisedValue());
+      var angle = -140 + norm * 280;
+      if (pointer) pointer.style.transform = 'rotate(' + angle + 'deg)';
+      if (arc) arc.style.transform = 'rotate(' + angle + 'deg)';
+      if (knob) knob.style.setProperty('--knob-angle', angle + 'deg');
+      if (valEl) valEl.textContent = spec.format(state.getScaledValue());
+      wrap.setAttribute('aria-valuenow', String(Math.round(norm * 100)));
+    }
+    state.valueChangedEvent.addListener(render);
+    render();
+
+    var dragging = false, startY = 0, startNorm = 0;
+    wrap.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      startY = e.clientY;
+      startNorm = state.getNormalisedValue();
+      state.sliderDragStarted();
+      try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    wrap.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var norm = clamp01(startNorm + (startY - e.clientY) / 180);
+      state.setNormalisedValue(norm);
+      e.preventDefault();
+    });
+    var endDrag = function () {
+      if (!dragging) return;
+      dragging = false;
+      state.sliderDragEnded();
+    };
+    wrap.addEventListener('pointerup', endDrag);
+    wrap.addEventListener('pointercancel', endDrag);
+
+    wrap.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 0.1 : 0.01;
+      var norm = state.getNormalisedValue();
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') norm += step;
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') norm -= step;
+      else if (e.key === 'Home') norm = 0;
+      else if (e.key === 'End') norm = 1;
+      else return;
+      e.preventDefault();
+      state.sliderDragStarted();
+      state.setNormalisedValue(clamp01(norm));
+      state.sliderDragEnded();
+    });
+  });
+
+  /* ── Bypass switch ── */
+  var bypassWrap = document.querySelector('.bypass-wrap');
+  var psw = $('psw-bypass');
+  if (bypassWrap && psw) {
+    var bState = window.Juce.getSliderState('chmp_bypass');
+    function renderBypass () {
+      var on = bState.getScaledValue() > 0.5;
+      psw.classList.toggle('on', on);
+      bypassWrap.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    bState.valueChangedEvent.addListener(renderBypass);
+    renderBypass();
+    var toggleBypass = function () {
+      state0(bState.getScaledValue() > 0.5 ? 0 : 1);
+    };
+    function state0 (v) {
+      bState.sliderDragStarted();
+      bState.setNormalisedValue(v);
+      bState.sliderDragEnded();
+    }
+    bypassWrap.addEventListener('click', toggleBypass);
+    bypassWrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleBypass(); }
+    });
+  }
+
+  /* ── Corner grip ── */
+  /* Preset chip (kit): prev/next + name + Save. The 60x14 strip cannot host
+     the kit's in-page browser sheet, so the browse click is intercepted in
+     the capture phase (before the kit's own handler) and toggles the
+     floating OS window instead (native function in PluginEditor.cpp).
+     Prev/next/save keep their kit behaviour. */
+  var chipHost = $('preset-chip-host');
+  if (chipHost && window.Juce) {
+    chipHost.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-k="chip-browse"]')) {
+        e.stopPropagation();
+        e.preventDefault();
+        try { window.Juce.getNativeFunction('apcTogglePresetWindow')(); } catch (err) {}
+      }
+    }, true);
+  }
+  if (chipHost && window.APC && APC.presetsUI) APC.presetsUI.createChip(chipHost, {});
+
+  var grip = $('corner-grip');
+  if (grip) {
+    var gripStart = window.Juce.getNativeFunction('resizeGripStart');
+    var gripMove = window.Juce.getNativeFunction('resizeGrip');
+    var gripEnd = window.Juce.getNativeFunction('resizeGripEnd');
+    var gripActive = false, gripStartX = 0;
+    grip.addEventListener('pointerdown', function (e) {
+      gripActive = true;
+      gripStartX = e.clientX;
+      gripStart();
+      try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    grip.addEventListener('pointermove', function (e) {
+      if (!gripActive) return;
+      gripMove(e.clientX - gripStartX);
+      e.preventDefault();
+    });
+    var gripStop = function () {
+      if (!gripActive) return;
+      gripActive = false;
+      gripEnd();
+    };
+    grip.addEventListener('pointerup', gripStop);
+    grip.addEventListener('pointercancel', gripStop);
+  }
+
+  /* ── VU meters ── */
+  var vuCanvases = {};
+  var vuLevels = { in: 0, out: 0 };
+  var vuTargets = { in: 0, out: 0 };
+
+  function fitVuMeter (meterId, canvasId) {
+    var canvas = $(canvasId);
+    if (!canvas) return;
+    var rect = canvas.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    vuCanvases[meterId] = { canvas: canvas, ctx: canvas.getContext('2d'), width: rect.width, height: rect.height, dpr: dpr };
+  }
+
+  function fitAllMeters () {
+    fitVuMeter('in', 'meter_in');
+    fitVuMeter('out', 'meter_out');
+  }
+
+  /* VU dial in the v4 preview style: cream-to-dark face, logarithmic dB
+     scale (-20..+3) with numerals, amber safe zone and red over range. */
+  function drawVuMeter (meterId) {
+    var vu = vuCanvases[meterId];
+    if (!vu) return;
+    var ctx = vu.ctx, width = vu.width, height = vu.height;
+    ctx.setTransform(vu.dpr, 0, 0, vu.dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    var ink = '#e8e8e8';
+    var face = getComputedStyle(document.documentElement).getPropertyValue('--day-meter-face').trim() || '#0e0e0e';
+    var cx = width / 2, cy = height * 0.97;
+    var R = Math.min(width * 0.46, height * 0.88);
+    var ang = function (db) { return Math.PI * (1.15 + 0.7 * (db + 20) / 23); };
+
+    var g = ctx.createLinearGradient(0, 0, 0, height);
+    g.addColorStop(0, '#2b2b2b');
+    g.addColorStop(1, face);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, width, height);
+
+    /* scale arc */
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(1, R * 0.008);
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, ang(-20), ang(3));
+    ctx.stroke();
+
+    /* amber safe zone (-7..-1 dB) */
+    ctx.globalAlpha = 0.55;
+    ctx.strokeStyle = '#ffb000';
+    ctx.lineWidth = Math.max(1, R * 0.03);
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.90, ang(-7), ang(-1));
+    ctx.stroke();
+
+    /* red range (0..+3 dB) */
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#e0482d';
+    ctx.lineWidth = Math.max(1, R * 0.09);
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.955, ang(0), ang(3));
+    ctx.stroke();
+
+    /* ticks + numerals */
+    var ticks = [-20, -15, -10, -7, -5, -3, -2, -1, 0, 1, 2, 3];
+    ctx.strokeStyle = ink;
+    ctx.fillStyle = ink;
+    ctx.lineWidth = Math.max(1, R * 0.012);
+    ctx.font = 'bold ' + Math.max(5, R * 0.11) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (var i = 0; i < ticks.length; i++) {
+      var a = ang(ticks[i]);
+      var major = (ticks[i] === -20 || ticks[i] === -10 || ticks[i] === 0 || ticks[i] === 3);
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * R * (major ? 0.86 : 0.91), cy + Math.sin(a) * R * (major ? 0.86 : 0.91));
+      ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+      ctx.stroke();
+      if (ticks[i] > -15 && ticks[i] < 3) {
+        ctx.fillStyle = ticks[i] >= 0 ? '#ff7a5c' : ink;
+        ctx.fillText(ticks[i] > 0 ? '+' + ticks[i] : '' + ticks[i], cx + Math.cos(a) * R * 0.74, cy + Math.sin(a) * R * 0.74);
+        ctx.fillStyle = ink;
+      }
+    }
+
+    /* caption */
+    ctx.globalAlpha = 0.8;
+    ctx.font = Math.max(4, R * 0.075) + 'px sans-serif';
+    ctx.fillText('CHANNEL ' + (meterId === 'in' ? 'IN' : 'OUT'), cx, cy - R * 0.36);
+    ctx.globalAlpha = 1;
+
+    /* needle (level fraction maps linearly to -20..+3 dB) */
+    var dbNow = -20 + 23 * vuLevels[meterId];
+    var na = ang(dbNow);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(1, R * 0.018);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(na) * R * 0.82, cy + Math.sin(na) * R * 0.82);
+    ctx.stroke();
+
+    ctx.fillStyle = ink;
+    ctx.beginPath();
+    ctx.arc(cx, cy, Math.max(1.5, R * 0.055), 0, 2 * Math.PI);
+    ctx.fill();
+
+    /* face shine */
+    var sh = ctx.createLinearGradient(0, 0, 0, height * 0.5);
+    sh.addColorStop(0, 'rgba(255,255,255,.10)');
+    sh.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sh;
+    ctx.fillRect(0, 0, width, height * 0.5);
+  }
+
+  function animateVu () {
+    ['in', 'out'].forEach(function (m) {
+      var target = vuTargets[m];
+      vuLevels[m] = target > vuLevels[m] ? target : vuLevels[m] + (target - vuLevels[m]) * 0.07;
+      if (vuTargets[m] < 0.001 && vuLevels[m] < 0.001) vuLevels[m] = 0;
+      drawVuMeter(m);
+      var clipEl = $('clip-' + m);
+      if (clipEl) clipEl.classList.toggle('lit', vuTargets[m] > 0.98);
+    });
+    requestAnimationFrame(animateVu);
+  }
+
+  /* Linear peak -> 0..1 meter position on the -20..+3 dB scale */
+  window.apcUpdateMeter = function (inPeak, outPeak) {
+    var toNorm = function (p) {
+      if (!(p > 0.0001)) return 0;
+      var db = 20 * Math.log10(p);
+      return clamp01((db + 20) / 23);
+    };
+    vuTargets.in = toNorm(inPeak);
+    vuTargets.out = toNorm(outPeak);
+  };
+
+  fitAllMeters();
+  if (window.ResizeObserver) {
+    new ResizeObserver(fitAllMeters).observe($('plate'));
+  }
+  window.addEventListener('resize', fitAllMeters);
+  requestAnimationFrame(function () { fitAllMeters(); animateVu(); });
+
+  /* Browser-test demo levels (backend drives apcUpdateMeter in the plugin) */
+  if (!window.__JUCE__ || !window.__JUCE__.initialisationData || !window.__JUCE__.backend.fromBackend) {
+    /* no-op: meters rest at floor in preview until audio runs */
+  }
+})();
+</script>
+</body>
+</html>

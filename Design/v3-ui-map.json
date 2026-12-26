@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "name": "ChameleonProcessor",
+  "layout": {
+    "mode": "scalable",
+    "plate": { "cols": 60, "rows": 14 },
+    "aspect_lock": true,
+    "scale_range": [0.5, 3.0],
+    "edge_policy": "letterbox",
+    "letterbox_fill": "--surface",
+    "resize_handle": "corner-gripper",
+    "presets": [0.5, 0.75, 1.0, 1.5, 2.0],
+    "breakpoints": []
+  },
+  "tokens": {
+    "--apc-letterbox": "#0a0a0a",
+    "--surface": "#0a0a0a",
+    "--plate": "#141414",
+    "--plate-2": "#1c1c1c",
+    "--plate-3": "#242424",
+    "--wash": "rgba(255,255,255,.05)",
+    "--inset": "#0e0e0e",
+    "--knob": "#282828",
+    "--rule": "#8a8a8a",
+    "--rule-2": "#2c2c2c",
+    "--grip-ink": "#6a6a6a",
+    "--ink": "#f2f2f2",
+    "--ink-2": "#d0d0d0",
+    "--ink-3": "#9a9a9a",
+    "--accent": "#ffb000",
+    "--accent-ink": "#1a1200",
+    "--accent-text": "#ffc44d",
+    "--ok": "#ffb000",
+    "--ok-text": "#ffc44d",
+    "--apc-danger": "#e0482d",
+    "--apc-danger-text": "#ff7a5c",
+    "--led-on": "#ffb000",
+    "--led-off": "#2c2c2c",
+    "--meter-ok": "#ffb000",
+    "--meter-warn": "#ff7a1a",
+    "--meter-clip": "#e0482d",
+    "--day-meter-face": "#0e0e0e",
+    "--t-label": "max(9px, .5625rem)",
+    "--font-ui": "'Inter', system-ui, sans-serif"
+  },
+  "sections": [
+    { "id": "mast",   "cell": { "x": 0.5,  "y": 0.25, "w": 59,   "h": 2 },  "title": "CHAMELEON PROCESSOR" },
+    { "id": "bass",   "cell": { "x": 0.5,  "y": 3,    "w": 14,   "h": 10 }, "title": "BASS" },
+    { "id": "midhi",  "cell": { "x": 15.5, "y": 3,    "w": 10,   "h": 10 }, "title": "MID-HI" },
+    { "id": "lceq",   "cell": { "x": 26.5, "y": 3,    "w": 10,   "h": 10 }, "title": "LC-EQ" },
+    { "id": "stereo", "cell": { "x": 37.5, "y": 3,    "w": 6,    "h": 10 }, "title": "STEREO" },
+    { "id": "out",    "cell": { "x": 44.5, "y": 3,    "w": 15,   "h": 10 }, "title": "OUT" }
+  ],
+  "controls": [
+    { "id": "chmp_bass_gain",       "param": "chmp_bass_gain",       "component": "knob", "cell": { "x": 1,     "y": 5.5,  "w": 3.5, "h": 5 }, "label": "GAIN" },
+    { "id": "chmp_bass_sound",      "param": "chmp_bass_sound",      "component": "knob", "cell": { "x": 5.75,  "y": 5.5,  "w": 3.5, "h": 5 }, "label": "SOFT/TIGHT" },
+    { "id": "chmp_bass_comp_thresh", "param": "chmp_bass_comp_thresh", "component": "knob", "cell": { "x": 10.5,  "y": 5.5,  "w": 3.5, "h": 5 }, "label": "COMP THRESH" },
+    { "id": "chmp_mid_hi_tune",     "param": "chmp_mid_hi_tune",     "component": "knob", "cell": { "x": 16.25, "y": 5.5,  "w": 3.5, "h": 5 }, "label": "TUNE" },
+    { "id": "chmp_process_mix",     "param": "chmp_process_mix",     "component": "knob", "cell": { "x": 21.25, "y": 5.5,  "w": 3.5, "h": 5 }, "label": "PROCESS" },
+    { "id": "chmp_lc_eq_freq",      "param": "chmp_lc_eq_freq",      "component": "knob", "cell": { "x": 27.25, "y": 5.5,  "w": 3.5, "h": 5 }, "label": "FREQ" },
+    { "id": "chmp_lc_eq_intensity", "param": "chmp_lc_eq_intensity", "component": "knob", "cell": { "x": 32.25, "y": 5.5,  "w": 3.5, "h": 5 }, "label": "INTENSITY" },
+    { "id": "chmp_stereo_width",    "param": "chmp_stereo_width",    "component": "knob", "cell": { "x": 38.75, "y": 5.5,  "w": 3.5, "h": 5 }, "label": "WIDTH" },
+    { "id": "chmp_bypass",          "param": "chmp_bypass",          "component": "psw",  "cell": { "x": 50,    "y": 4.75, "w": 4,   "h": 2.5 }, "label": "BYPASS" },
+    { "id": "version",   "component": "label", "cell": { "x": 50,   "y": 0.75, "w": 8.5, "h": 1 }, "label": "v0.0.0" }
+  ],
+  "canvases": [
+    { "id": "meter_in",  "kind": "vu-meter", "label": "IN",  "cell": { "x": 45,    "y": 8.75, "w": 6.75, "h": 3.75 } },
+    { "id": "meter_out", "kind": "vu-meter", "label": "OUT", "cell": { "x": 52.25, "y": 8.75, "w": 6.75, "h": 3.75 } }
+  ],
+  "annotations": [
+    { "target": "meter_in",  "note": "Production: VU-style needle meter drawn on this canvas by plugin UI JS, fed by viz meter events (data-meter=\"in\"); amber safe zone, red clip lamp." },
+    { "target": "meter_out", "note": "Production: VU-style needle meter drawn on this canvas by plugin UI JS, fed by viz meter events (data-meter=\"out\"); amber safe zone, red clip lamp." },
+    { "target": "version", "note": "Binds to JucePlugin_VersionString at impl." },
+    { "target": "mast", "note": "White silkscreen brand caption on black nameplate band; typography per v3-style-guide.md." }
+  ]
+}

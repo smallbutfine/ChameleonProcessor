@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "name": "ChameleonProcessor",
+  "layout": {
+    "mode": "scalable",
+    "plate": { "cols": 60, "rows": 16 },
+    "aspect_lock": true,
+    "scale_range": [0.5, 3.0],
+    "edge_policy": "letterbox",
+    "letterbox_fill": "--surface",
+    "resize_handle": "corner-gripper",
+    "presets": [0.5, 0.75, 1.0, 1.5, 2.0],
+    "breakpoints": []
+  },
+  "tokens": {
+    "--apc-letterbox": "#0a0a0a",
+    "--surface": "#0a0a0a",
+    "--plate": "#141414",
+    "--plate-2": "#1c1c1c",
+    "--plate-3": "#242424",
+    "--wash": "rgba(255,255,255,.05)",
+    "--inset": "#0e0e0e",
+    "--knob": "#282828",
+    "--rule": "#8a8a8a",
+    "--rule-2": "#2c2c2c",
+    "--grip-ink": "#6a6a6a",
+    "--ink": "#f2f2f2",
+    "--ink-2": "#d0d0d0",
+    "--ink-3": "#9a9a9a",
+    "--accent": "#ffb000",
+    "--accent-ink": "#1a1200",
+    "--accent-text": "#ffc44d",
+    "--ok": "#ffb000",
+    "--ok-text": "#ffc44d",
+    "--apc-danger": "#e0482d",
+    "--apc-danger-text": "#ff7a5c",
+    "--led-on": "#ffb000",
+    "--led-off": "#2c2c2c",
+    "--meter-ok": "#ffb000",
+    "--meter-warn": "#ff7a1a",
+    "--meter-clip": "#e0482d",
+    "--font-ui": "'Inter', system-ui, sans-serif"
+  },
+  "sections": [
+    { "id": "mast",   "cell": { "x": 0.5,  "y": 0.25, "w": 59,   "h": 2 },    "title": "CHAMELEON PROCESSOR" },
+    { "id": "bass",   "cell": { "x": 0.5,  "y": 3,    "w": 16,   "h": 10.5 }, "title": "BASS" },
+    { "id": "midhi",  "cell": { "x": 17.5, "y": 3,    "w": 11,   "h": 10.5 }, "title": "MID-HI" },
+    { "id": "lceq",   "cell": { "x": 29.5, "y": 3,    "w": 11,   "h": 10.5 }, "title": "LC-EQ" },
+    { "id": "stereo", "cell": { "x": 41.5, "y": 3,    "w": 6.5,  "h": 10.5 }, "title": "STEREO" },
+    { "id": "out",    "cell": { "x": 48.5, "y": 3,    "w": 11,   "h": 10.5 }, "title": "OUT" }
+  ],
+  "controls": [
+    { "id": "chmp_bass_gain",       "param": "chmp_bass_gain",       "component": "knob", "cell": { "x": 2,     "y": 5.5,  "w": 4, "h": 5.5 }, "label": "GAIN" },
+    { "id": "chmp_bass_sound",      "param": "chmp_bass_sound",      "component": "knob", "cell": { "x": 6.5,   "y": 5.5,  "w": 4, "h": 5.5 }, "label": "SOFT/TIGHT" },
+    { "id": "chmp_bass_comp_thresh", "param": "chmp_bass_comp_thresh", "component": "knob", "cell": { "x": 11,    "y": 5.5,  "w": 4, "h": 5.5 }, "label": "COMP THRESH" },
+    { "id": "chmp_mid_hi_tune",     "param": "chmp_mid_hi_tune",     "component": "knob", "cell": { "x": 19,    "y": 5.5,  "w": 4, "h": 5.5 }, "label": "TUNE" },
+    { "id": "chmp_process_mix",     "param": "chmp_process_mix",     "component": "knob", "cell": { "x": 23.5,  "y": 5.5,  "w": 4, "h": 5.5 }, "label": "PROCESS" },
+    { "id": "chmp_lc_eq_freq",      "param": "chmp_lc_eq_freq",      "component": "knob", "cell": { "x": 31,    "y": 5.5,  "w": 4, "h": 5.5 }, "label": "FREQ" },
+    { "id": "chmp_lc_eq_intensity", "param": "chmp_lc_eq_intensity", "component": "knob", "cell": { "x": 35.5,  "y": 5.5,  "w": 4, "h": 5.5 }, "label": "INTENSITY" },
+    { "id": "chmp_stereo_width",    "param": "chmp_stereo_width",    "component": "knob", "cell": { "x": 42.75, "y": 5.5,  "w": 4, "h": 5.5 }, "label": "WIDTH" },
+    { "id": "chmp_bypass",          "param": "chmp_bypass",          "component": "psw",  "cell": { "x": 49.75, "y": 4.75, "w": 4, "h": 2.5 }, "label": "BYPASS" },
+    { "id": "lbl_in",      "component": "label", "cell": { "x": 49.75, "y": 12.5, "w": 4, "h": 1 }, "label": "IN" },
+    { "id": "lbl_out",     "component": "label", "cell": { "x": 54.5,  "y": 12.5, "w": 4, "h": 1 }, "label": "OUT" },
+    { "id": "fineprint",   "component": "label", "cell": { "x": 2,     "y": 14.5, "w": 44, "h": 1 }, "label": "CLEAN EQ & STEREO PROCESSOR — VITALIZER TOPOLOGY WITHOUT THE TUBE" }
+  ],
+  "canvases": [
+    { "id": "meter_in",  "kind": "meter", "cell": { "x": 49.75, "y": 8, "w": 4, "h": 4.25 } },
+    { "id": "meter_out", "kind": "meter", "cell": { "x": 54.5,  "y": 8, "w": 4, "h": 4.25 } }
+  ],
+  "annotations": [
+    { "target": "meter_in",  "note": "Production: apc-viz meter element (data-meter=\"in\"), vertical amber LED bar with red clip lamp, fed by viz meter events." },
+    { "target": "meter_out", "note": "Production: apc-viz meter element (data-meter=\"out\"), vertical amber LED bar with red clip lamp, fed by viz meter events." },
+    { "target": "mast", "note": "White silkscreen brand caption on black nameplate band; typography per v1-style-guide.md." }
+  ]
+}

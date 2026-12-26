@@ -1,0 +1,42 @@
+﻿{
+    "schema":  "apc-preset/1.0",
+    "kind":  "preset",
+    "id":  "pre_e9c541fc-c984-4c51-a37e-eed3654b6e68",
+    "name":  "Mix Bus Open",
+    "author":  "smallbutfine",
+    "created":  "2026-12-25T16:20:00.000Z",
+    "app_version":  "0.1.0",
+    "meta":  {
+                 "category":  "eq-filter",
+                 "subcategory":  "tilt",
+                 "axes":  {
+                              "bri":  "brilliant",
+                              "war":  "neutral",
+                              "agg":  "gentle",
+                              "wid":  "wide",
+                              "dep":  "mid",
+                              "mov":  "static"
+                          },
+                 "moods":  [
+                               "hopeful",
+                               "triumphant"
+                           ],
+                 "tags":  [
+                              "mix-bus",
+                              "open",
+                              "air"
+                          ],
+                 "desc":  "Mix-bus opener: tight controllable lows, strong presence demasking at 6 kHz to unmask individual elements, generous top air shelf at 9 kHz, slight width for a bigger canvas."
+             },
+    "params":  {
+                   "chmp_bass_gain":  0.35,
+                   "chmp_bass_sound":  0.6,
+                   "chmp_bass_comp_thresh":  -18.0,
+                   "chmp_mid_hi_tune":  6000.0,
+                   "chmp_process_mix":  0.4,
+                   "chmp_lc_eq_freq":  9000.0,
+                   "chmp_lc_eq_intensity":  3.0,
+                   "chmp_stereo_width":  0.25,
+                   "chmp_warmth":  0.15
+               }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — APC design preview</title>
+<link rel="stylesheet" href="apc-ui/apc-core.css">
+<link rel="stylesheet" href="apc-ui/apc-components.css">
+<link rel="stylesheet" href="apc-ui/apc-widgets.css">
+<link rel="stylesheet" href="apc-ui/apc-viz.css">
+<style>
+:root {
+  --cols: 60;
+  --rows: 16;
+  --apc-letterbox: var(--surface);
+  --apc-letterbox: #0a0a0a;
+  --surface: #0a0a0a;
+  --plate: #141414;
+  --plate-2: #1c1c1c;
+  --plate-3: #242424;
+  --wash: rgba(255,255,255,.05);
+  --inset: #0e0e0e;
+  --knob: #282828;
+  --rule: #8a8a8a;
+  --rule-2: #2c2c2c;
+  --grip-ink: #6a6a6a;
+  --ink: #f2f2f2;
+  --ink-2: #d0d0d0;
+  --ink-3: #9a9a9a;
+  --accent: #ffb000;
+  --accent-ink: #1a1200;
+  --accent-text: #ffc44d;
+  --ok: #ffb000;
+  --ok-text: #ffc44d;
+  --apc-danger: #e0482d;
+  --apc-danger-text: #ff7a5c;
+  --led-on: #ffb000;
+  --led-off: #2c2c2c;
+  --meter-ok: #ffb000;
+  --meter-warn: #ff7a1a;
+  --meter-clip: #e0482d;
+  --font-ui: 'Inter', system-ui, sans-serif;
+}
+
+</style>
+</head>
+<body>
+  <!-- composed from ui-map.json — do not hand-edit layout; edit the map -->
+<div class="apc-plate">
+    <div class="apc-cell apc-section" id="sec-mast" style="left:0.5rem;top:0.25rem;width:59rem;height:2rem;"><span class="apc-sec-tag">CHAMELEON PROCESSOR</span></div>
+    <div class="apc-cell apc-section" id="sec-bass" style="left:0.5rem;top:3rem;width:16rem;height:10.5rem;"><span class="apc-sec-tag">BASS</span></div>
+    <div class="apc-cell apc-section" id="sec-midhi" style="left:17.5rem;top:3rem;width:11rem;height:10.5rem;"><span class="apc-sec-tag">MID-HI</span></div>
+    <div class="apc-cell apc-section" id="sec-lceq" style="left:29.5rem;top:3rem;width:11rem;height:10.5rem;"><span class="apc-sec-tag">LC-EQ</span></div>
+    <div class="apc-cell apc-section" id="sec-stereo" style="left:41.5rem;top:3rem;width:6.5rem;height:10.5rem;"><span class="apc-sec-tag">STEREO</span></div>
+    <div class="apc-cell apc-section" id="sec-out" style="left:48.5rem;top:3rem;width:11rem;height:10.5rem;"><span class="apc-sec-tag">OUT</span></div>
+    <div class="apc-cell apc-well" id="cv-meter_in" style="left:49.75rem;top:8rem;width:4rem;height:4.25rem;"><canvas data-fit="fit_meter_in"></canvas></div>
+    <div class="apc-cell apc-well" id="cv-meter_out" style="left:54.5rem;top:8rem;width:4rem;height:4.25rem;"><canvas data-fit="fit_meter_out"></canvas></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_bass_gain" data-param="chmp_bass_gain" style="left:2rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">GAIN</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_bass_sound" data-param="chmp_bass_sound" style="left:6.5rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">SOFT/TIGHT</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_bass_comp_thresh" data-param="chmp_bass_comp_thresh" style="left:11rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">COMP THRESH</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_mid_hi_tune" data-param="chmp_mid_hi_tune" style="left:19rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">TUNE</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_process_mix" data-param="chmp_process_mix" style="left:23.5rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">PROCESS</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_lc_eq_freq" data-param="chmp_lc_eq_freq" style="left:31rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">FREQ</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_lc_eq_intensity" data-param="chmp_lc_eq_intensity" style="left:35.5rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">INTENSITY</div></div>
+    <div class="apc-cell apc-knob" id="ctl-chmp_stereo_width" data-param="chmp_stereo_width" style="left:42.75rem;top:5.5rem;width:4rem;height:5.5rem;"><div class="apc-knob-dial"><div class="apc-knob-pointer"></div></div><div class="apc-ctl-label">WIDTH</div></div>
+    <button class="apc-cell apc-psw" id="ctl-chmp_bypass" data-param="chmp_bypass" aria-checked="false" style="left:49.75rem;top:4.75rem;width:4rem;height:2.5rem;"><span class="led"></span><span>BYPASS</span></button>
+    <div class="apc-cell apc-ctl-label" id="ctl-lbl_in" style="left:49.75rem;top:12.5rem;width:4rem;height:1rem;">IN</div>
+    <div class="apc-cell apc-ctl-label" id="ctl-lbl_out" style="left:54.5rem;top:12.5rem;width:4rem;height:1rem;">OUT</div>
+    <div class="apc-cell apc-ctl-label" id="ctl-fineprint" style="left:2rem;top:14.5rem;width:44rem;height:1rem;">CLEAN EQ &amp; STEREO PROCESSOR — VITALIZER TOPOLOGY WITHOUT THE TUBE</div>
+    <div class="apc-grip" id="ctl-grip" title="Drag to resize"></div>
+</div>
+<script src="apc-ui/apc-fit.js"></script>
+<script>
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.APC) APC.mountKit(document);
+  });
+</script>
+<!--
+  [note] Production: apc-viz meter element (data-meter="in"), vertical amber LED bar with red clip lamp, fed by viz meter events. (on meter_in)
+  [note] Production: apc-viz meter element (data-meter="out"), vertical amber LED bar with red clip lamp, fed by viz meter events. (on meter_out)
+  [note] White silkscreen brand caption on black nameplate band; typography per v1-style-guide.md. (on mast)
+-->
+</body>
+</html>

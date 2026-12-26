@@ -1,0 +1,28 @@
+ChameleonProcessor
+Copyright (C) 2026 Martin Haverland
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+This plugin links against the JUCE Framework, which is dual-licensed
+under the GNU Affero General Public License v3.0 and a commercial
+licence.  This plugin is distributed under the AGPLv3.  If you wish to
+use this plugin under different terms (including a proprietary licence),
+please contact the copyright holder to discuss a commercial JUCE licence
+and a corresponding proprietary licence for this plugin.
+
+The complete GNU Affero General Public License v3.0 text is available at:
+https://www.gnu.org/licenses/agpl-3.0.en.html
+
+Source code for this plugin is available from the copyright holder upon
+request, as required by the AGPLv3.

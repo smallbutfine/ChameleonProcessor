@@ -1,0 +1,15 @@
+{
+  "schema": "apc-preset/1.0",
+  "kind": "preset",
+  "id": "pre_6dc7aa94-49ae-4a5c-9b82-e43e99edf3c8",
+  "name": "Init",
+  "author": null,
+  "created": "2026-12-25T16:15:46.706Z",
+  "app_version": "0.1.0",
+  "meta": {
+    "role": "init",
+    "tags": [],
+    "desc": "Declared default state of every parameter."
+  },
+  "params": {}
+}

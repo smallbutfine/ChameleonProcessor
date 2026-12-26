@@ -1,0 +1,15 @@
+{
+  "schema": "apc-pack/1.0",
+  "id": "pack_6a794ff3-dce3-450e-95b2-3c3ba6b72597",
+  "name": "Factory",
+  "author": "smallbutfine",
+  "version": "1.0.0",
+  "license": "factory",
+  "plugin": "ChameleonProcessor",
+  "app_version_min": "0.1.0",
+  "layout": "flat",
+  "extensions": {
+    "preset": ".preset"
+  },
+  "artwork": null
+}

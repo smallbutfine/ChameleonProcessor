@@ -1,0 +1,35 @@
+{
+  "schema": "apc-preset/1.0",
+  "kind": "preset",
+  "id": "pre_e7ca4ef2-fe59-4876-9ff5-c1af99fb2a21",
+  "name": "Synth Width",
+  "author": "smallbutfine",
+  "created": "2026-12-25T16:20:00.000Z",
+  "app_version": "0.1.0",
+  "meta": {
+    "category": "utility",
+    "subcategory": "stereo-width",
+    "axes": {
+      "bri": "bright",
+      "war": "neutral",
+      "agg": "firm",
+      "wid": "ultra",
+      "dep": "mid",
+      "mov": "static"
+    },
+    "moods": ["futuristic", "dreamy"],
+    "tags": ["synth", "pads", "width"],
+    "desc": "Synth pads and wide electronic sources: strong M/S expansion with the side chain high-passed so lows stay focused, presence demasking to separate layers, a hint of warmth to soften digital edges."
+  },
+  "params": {
+    "chmp_bass_gain": 0.4,
+    "chmp_bass_sound": 0.5,
+    "chmp_bass_comp_thresh": -18.0,
+    "chmp_mid_hi_tune": 4500.0,
+    "chmp_process_mix": 0.4,
+    "chmp_lc_eq_freq": 5000.0,
+    "chmp_lc_eq_intensity": 3.0,
+    "chmp_stereo_width": 0.8,
+    "chmp_warmth": 0.1
+  }
+}
