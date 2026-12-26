@@ -86,3 +86,36 @@ jobs:
         with:
           name: linux-ChameleonProcessor
           path: build/*_artefacts/*
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [build-windows, build-macos, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Windows artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-ChameleonProcessor
+          path: win-artifacts
+      - name: Download macOS artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-ChameleonProcessor
+          path: macos-artifacts
+      - name: Download Linux artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-ChameleonProcessor
+          path: linux-artifacts
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            win-artifacts/**
+            macos-artifacts/**
+            linux-artifacts/**
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
