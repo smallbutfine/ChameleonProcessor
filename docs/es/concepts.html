@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Conceptos</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">Conceptos y diseño psicoacústico</p>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="manual.html">Manual</a>
+      <a href="concepts.html">Conceptos</a>
+      <a href="docs.html">Documentación</a>
+      <a href="download.html">Descarga</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="psicoacustica">
+  <div class="container">
+    <h2>Diseño Psicoacústico</h2>
+    <p>ChameleonProcessor está construido alrededor de principios psicoacústicos en lugar de corrección quirúrgica. Cada sección apunta a un aspecto específico de la audición humana:</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Gestión de Graves</h3>
+        <p>El interruptor suave/firme selecciona entre un pasa-bajos suave y uno más ajustado, mientras el compresor controla el comportamiento dinámico de los graves — permitiéndote formar el peso percibido sin simplemente subir o bajar los graves.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Desenmascaramiento de Medios-Altos</h3>
+        <p>Un par de pasa-alto / todo-paso en la banda de medios-altos reduce el enmascaramiento entre instrumentos, mejorando la separación y la claridad percibida.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Estante de Brillo</h3>
+        <p>Un estante de agudos con comportamiento de pico añade aire percibido y "caro" en el rango de 2–8 kHz donde el oído humano es más sensible a la presencia.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Ancho Estéreo</h3>
+        <p>El filtrado de canal lateral amplía la imagen estéreo decorrelacionando el canal lateral, creando un escenario sonoro más amplio sin colapsar a mono.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Calor Analógico</h3>
+        <p>Saturación tanh suave con 2× sobremuestreo, mezclada en paralelo — añade contenido armónico y pegamento sin clipping digital agresivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="topologia">
+  <div class="container">
+    <h2>Topología de Procesamiento Paralelo</h2>
+    <p>ChameleonProcessor utiliza una arquitectura de procesamiento paralelo — cada banda procesa de forma independiente y se mezcla en la salida a través del control de mezcla de proceso. Esto evita la acumulación de fase en cadenas en serie y permite mezclar cada banda de forma independiente mediante el control de mezcla de proceso.</p>
+    <div class="note">
+      <strong>¿Por qué paralelo?</strong>
+      <p>Las cadenas de procesamiento en serie acumulan desplazamiento de fase en cada etapa. El procesamiento paralelo mantiene la relación de fase de cada banda intacta mientras permite mezclar creativamente.</p>
+    </div>
+  </div>
+</section>
+
+<section id="calor">
+  <div class="container">
+    <h2>Calor Analógico</h2>
+    <p>El control de Calor utiliza saturación tanh suave con 2× sobremuestreo, mezclada en paralelo. El sobremuestreo evita artefactos de aliasing, y la mezcla paralela permite dosificar la cantidad de contenido armónico sin destruir la señal original.</p>
+    <div class="note">
+      <strong>¿Por qué 2× sobremuestreo?</strong>
+      <p>La saturación genera armónicos que pueden extenderse más allá de la frecuencia de Nyquist, causando aliasing. El sobremuestreo 2× desplaza estos artefactos a frecuencias más altas, donde son más fáciles de filtrar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ancho-estereo">
+  <div class="container">
+    <h2>Ancho Estéreo</h2>
+    <p>El filtrado de canal lateral amplía la imagen estéreo decorrelacionando el canal lateral, creando un escenario sonoro más amplio sin colapsar a mono — importante para reproducción en radio y clubes.</p>
+    <div class="warning">
+      <strong>Advertencia:</strong>
+      <p>Un ancho excesivo puede causar problemas de fase al sumarse a mono. Siempre verifica tu mezcla en mono después de aplicar el ancho estéreo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Publicado bajo la Licencia Pública General Affero de GNU v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">Repositorio de GitHub</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">Marco APC</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — 精神声学均衡器和立体声处理器</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">精神声学均衡器和立体声处理器，带有模拟特性</p>
+    <nav>
+      <a href="index.html">主页</a>
+      <a href="manual.html">手册</a>
+      <a href="concepts.html">概念</a>
+      <a href="docs.html">文档</a>
+      <a href="download.html">下载</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+    </nav>
+  </div>
+</header>
+
+<section id="overview">
+  <div class="container">
+    <h2>概述</h2>
+    <p>ChameleonProcessor 是一个基于平行 Vitalizer 拓扑（无电子管驱动阶段）的干净均衡器和立体声处理器。它塑造低频，解除中高频掩蔽，添加受控的高频闪耀，扩展立体声图像，并混合温和的模拟温暖。</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>BASS</h3>
+        <p>软/紧低频网络，带前馈压缩器——控制轰鸣或增加厚度而不浑浊。</p>
+      </div>
+      <div class="feature-card">
+        <h3>MID-HI</h3>
+        <p>高通/全通分掩蔽对——清除中高频杂乱，恢复清晰度。</p>
+      </div>
+      <div class="feature-card">
+        <h3>SPARKLE</h3>
+        <p>高频搁架/峰值 EQ——在 4 kHz 处增加空气感和存在感。</p>
+      </div>
+      <div class="feature-card">
+        <h3>STEREO</h3>
+        <p>侧声道高通/全通滤波器——扩展立体声图像而不产生相位问题。</p>
+      </div>
+      <div class="feature-card">
+        <h3>OUTPUT</h3>
+        <p>温暖饱和度（2× 过采样 tanh）+ 旁路 + 输入/输出 VU 表。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — 根据 GNU 通用公共许可证 v3.0 发布。</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub 仓库</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC 框架</a></p>
+  </div>
+</footer>
+</body>
+</html>

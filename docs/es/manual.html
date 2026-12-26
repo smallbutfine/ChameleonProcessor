@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Manual de Usuario</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">Manual de Usuario</p>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="manual.html">Manual</a>
+      <a href="concepts.html">Conceptos</a>
+      <a href="docs.html">Documentación</a>
+      <a href="download.html">Descarga</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="instalacion">
+  <div class="container">
+    <h2>Instalación</h2>
+    <h3>VST3 (Windows)</h3>
+    <ol>
+      <li>Descarga el <code>ChameleonProcessor-0.1.0-Windows-Setup.exe</code> más reciente desde la página de <a href="download.html">Descarga</a>.</li>
+      <li>Ejecuta el instalador y sigue las instrucciones.</li>
+      <li>El plugin se instala en <code>C:\Program Files\Common Files\VST3\ChameleonProcessor.vst3</code>.</li>
+      <li>Vuelve a escanear la carpeta de plugins de tu DAW para detectar ChameleonProcessor.</li>
+    </ol>
+    <h3>Standalone</h3>
+    <ol>
+      <li>Descarga el ejecutable Standalone desde la página de <a href="download.html">Descarga</a>.</li>
+      <li>Ejecuta el ejecutable — no se requiere instalación.</li>
+      <li>Conecta tu interfaz de audio y comienza a procesar.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="inicio-rapido">
+  <div class="container">
+    <h2>Inicio Rápido</h2>
+    <ol>
+      <li><strong>Carga el plugin</strong> en tu DAW o inicia la aplicación Standalone.</li>
+      <li><strong>Configura Bass Gain</strong> — ajusta el nivel de graves a tu gusto.</li>
+      <li><strong>Elige Bass Sound</strong> — Soft para suave, Tight para graves controlados.</li>
+      <li><strong>Configura Bass Comp Thresh</strong> — umbral del compresor de graves.</li>
+      <li><strong>Ajusta Mid-Hi Tune</strong> — frecuencia de desenmascaramiento de medios-altos.</li>
+      <li><strong>Configura Process Mix</strong> — mezcla de señal procesada en paralelo.</li>
+      <li><strong>Añade Sparkle</strong> — configura Freq e Intensity para brillo en agudos.</li>
+      <li><strong>Ajusta Stereo Width</strong> — amplía la imagen estéreo sin colapsar a mono.</li>
+      <li><strong>Añade Warmth</strong> — saturación analógica suave para pegajosidad y carácter.</li>
+      <li><strong>Activa/desactiva Bypass</strong> — compara señal procesada vs. seca.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="referencia-parametros">
+  <div class="container">
+    <h2>Referencia de Parámetros</h2>
+    <table>
+      <thead><tr><th>Parámetro</th><th>Rango</th><th>Valor por defecto</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td>Bass Gain</td><td>0 – 1</td><td>0.4</td><td>Nivel de ganancia de graves</td></tr>
+        <tr><td>Bass Sound</td><td>0 – 1</td><td>0.5</td><td>Carácter Soft/Tight de graves</td></tr>
+        <tr><td>Bass Comp Thresh</td><td>-30 – 0 dB</td><td>-15 dB</td><td>Umbral del compresor de graves</td></tr>
+        <tr><td>Mid-Hi Tune</td><td>1000 – 10000 Hz</td><td>3.5 kHz</td><td>Frecuencia de afinación de medios-altos</td></tr>
+        <tr><td>Process Mix</td><td>0 – 1</td><td>0.35</td><td>Cantidad de mezcla de proceso paralelo</td></tr>
+        <tr><td>Sparkle Freq</td><td>2000 – 12000 Hz</td><td>4 kHz</td><td>Frecuencia de EQ Sparkle</td></tr>
+        <tr><td>Sparkle Intensity</td><td>0 – 12 dB</td><td>3 dB</td><td>Intensidad de EQ Sparkle</td></tr>
+        <tr><td>Stereo Width</td><td>0 – 1</td><td>0.3</td><td>Cantidad de ancho estéreo</td></tr>
+        <tr><td>Warmth</td><td>0 – 1</td><td>0</td><td>Saturación de calor analógico</td></tr>
+        <tr><td>Bypass</td><td>OFF / ON</td><td>OFF</td><td>Omite todo el procesamiento</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Publicado bajo la Licencia Pública General Affero de GNU v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">Repositorio de GitHub</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">Marco APC</a></p>
+  </div>
+</footer>
+</body>
+</html>

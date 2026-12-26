@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Concepts</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">Concepts et conception psychoacoustique</p>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="manual.html">Manuel</a>
+      <a href="concepts.html">Concepts</a>
+      <a href="docs.html">Documentation</a>
+      <a href="download.html">Téléchargement</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="psychoacoustique">
+  <div class="container">
+    <h2>Conception Psychoacoustique</h2>
+    <p>ChameleonProcessor est construit autour de principes psychoacoustiques plutôt que de correction chirurgicale. Chaque section cible un aspect spécifique de l'audition humaine :</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Gestion des Graves</h3>
+        <p>Le commutateur doux/fermé sélectionne entre un passe-bas doux et un filtre plus serré, tandis que le compresseur contrôle le comportement dynamique des graves — vous permettant de façonner le poids perçu sans simplement augmenter ou diminuer les graves.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Dé-masquage des Médiums-Aigus</h3>
+        <p>Une paire passe-haut / tout-passe dans la bande des médiums-aigus réduit le masquage entre les instruments, améliorant la séparation et la clarté perçue.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Étagère de Brillance</h3>
+        <p>Une étagère de brillance avec comportement de pic ajoute de l'air perçu et de la "prestance" dans la gamme 2–8 kHz où l'ouïe humaine est la plus sensible à la présence.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Largeur Stéréo</h3>
+        <p>Le filtrage de canal latéral élargit l'image stéréo en décorrélant le canal latéral, créant une scène sonore plus large sans s'effondrer en mono.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Chaleur Analogique</h3>
+        <p>Saturation tanh douce suréchantillonnée 2×, mélangée en parallèle — ajoute du contenu harmonique et de la colle sans distorsion numérique agressive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="topologie-parallele">
+  <div class="container">
+    <h2>Topologie de Traitement Parallèle</h2>
+    <p>ChameleonProcessor utilise une architecture de traitement parallèle — chaque bande traite indépendamment et se mélange à la sortie via le contrôle de mélange de processus. Cela évite l'accumulation de phase en série et permet de mélanger chaque bande indépendamment via le contrôle de mélange de processus.</p>
+    <div class="note">
+      <strong>Pourquoi en parallèle ?</strong>
+      <p>Les chaînes de traitement en série accumulent le déphasage à chaque étape. Le traitement parallèle préserve la relation de phase de chaque bande tout en permettant un mélange créatif.</p>
+    </div>
+  </div>
+</section>
+
+<section id="chaleur-analogique">
+  <div class="container">
+    <h2>Chaleur Analogique</h2>
+    <p>Le contrôle de Chaleur utilise une saturation tanh douce suréchantillonnée 2×, mélangée en parallèle. Le suréchantillonnage évite les artefacts d'aliasing, et le mélange parallèle permet de doser la quantité de contenu harmonique sans détruire le signal original.</p>
+    <div class="note">
+      <strong>Pourquoi le suréchantillonnage 2× ?</strong>
+      <p>La saturation génère des harmoniques qui peuvent s'étendre au-delà de la fréquence de Nyquist, provoquant de l'aliasing. Le suréchantillonnage 2× déplace ces artefacts vers des fréquences plus hautes, où ils sont plus faciles à filtrer.</p>
+    </div>
+  </div>
+</section>
+
+<section id="largeur-stereo">
+  <div class="container">
+    <h2>Largeur Stéréo</h2>
+    <p>Le filtrage de canal latéral élargit l'image stéréo en décorrélant le canal latéral, créant une scène sonore plus large sans s'effondrer en mono — important pour la diffusion et les clubs.</p>
+    <div class="warning">
+      <strong>Avertissement :</strong>
+      <p>Une largeur excessive peut causer des problèmes de phase lors du summage en mono. Vérifiez toujours votre mixage en mono après avoir appliqué la largeur stéréo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Publié sous la licence GNU Affero General Public License v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">Dépôt GitHub</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">Framework APC</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — 下载</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">下载与安装</p>
+    <nav>
+      <a href="index.html">主页</a>
+      <a href="manual.html">用户手册</a>
+      <a href="concepts.html">概念</a>
+      <a href="docs.html">文档</a>
+      <a href="download.html">下载</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+    </nav>
+  </div>
+</header>
+
+<section id="download-zh">
+  <div class="container">
+    <h2>下载</h2>
+    <p>从 GitHub Releases 页面下载最新的 ChameleonProcessor：</p>
+
+    <table>
+      <thead><tr><th>文件</th><th>描述</th><th>大小</th></tr></thead>
+      <tbody>
+        <tr><td><code>ChameleonProcessor-0.1.0-Windows-Setup.exe</code></td><td>Windows VST3 + 独立版安装程序</td><td>~9.5 MB</td></tr>
+        <tr><td><code>ChameleonProcessor-0.1.0-Windows.zip</code></td><td>Windows 便携式 ZIP 分发包</td><td>~9.0 MB</td></tr>
+      </tbody>
+    </table>
+
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor/releases/latest" class="btn">从 Releases 下载</a></p>
+
+    <div class="note">
+      <strong>注意：</strong> Windows 安装程序包含 VST3 和独立版格式。ZIP 包含相同的文件，用于手动安装。
+    </div>
+  </div>
+</section>
+
+<section id="installation-zh">
+  <div class="container">
+    <h2>Windows 安装</h2>
+    <ol>
+      <li>从 <a href="https://github.com/smallbutfine/ChameleonProcessor/releases">Releases</a> 页面下载 <code>ChameleonProcessor-0.1.0-Windows-Setup.exe</code>。</li>
+      <li>运行安装程序并按照提示操作。</li>
+      <li>插件安装到 <code>C:\Program Files\Common Files\VST3\ChameleonProcessor.vst3</code>。</li>
+      <li>独立版可执行文件安装到 <code>C:\Program Files\ChameleonProcessor\</code>。</li>
+      <li>在您的 DAW 中重新扫描插件文件夹以检测 ChameleonProcessor。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="system-requirements-zh">
+  <div class="container">
+    <h2>系统要求</h2>
+    <table>
+      <thead><tr><th>组件</th><th>要求</th></tr></thead>
+      <tbody>
+        <tr><td>操作系统</td><td>Windows 10 或更高版本（64 位）</td></tr>
+        <tr><td>处理器</td><td>Intel Core i3 或等效处理器，2.0 GHz+</td></tr>
+        <tr><td>内存</td><td>4 GB RAM 最小值（8 GB 推荐）</td></tr>
+        <tr><td>存储空间</td><td>100 MB 可用空间</td></tr>
+        <tr><td>显示器</td><td>1280 × 720 最小分辨率</td></tr>
+        <tr><td>音频</td><td>推荐使用 ASIO 音频接口</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="hosts-zh">
+  <div class="container">
+    <h2>支持的宿主</h2>
+    <p>ChameleonProcessor VST3 可与任何 VST3 兼容的宿主一起使用，包括：</p>
+    <ul>
+      <li>Ableton Live</li>
+      <li>Bitwig Studio</li>
+      <li>Cubase / Nuendo</li>
+      <li>FL Studio</li>
+      <li>Logic Pro（通过 VST3 包装器）</li>
+      <li>Reaper</li>
+      <li>Studio One</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — 根据 GNU 通用公共许可证 v3.0 发布。</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub 仓库</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC 框架</a></p>
+  </div>
+</footer>
+</body>
+</html>

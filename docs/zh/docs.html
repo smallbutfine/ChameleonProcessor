@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — 文档</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">文档中心</p>
+    <nav>
+      <a href="index.html">主页</a>
+      <a href="manual.html">用户手册</a>
+      <a href="concepts.html">概念</a>
+      <a href="docs.html">文档</a>
+      <a href="download.html">下载</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+    </nav>
+  </div>
+</header>
+
+<section id="architecture-zh">
+  <div class="container">
+    <h2>架构</h2>
+    <p>ChameleonProcessor 使用并行处理架构——每个频段独立处理并通过过程混合控制器在输出处混合。这避免了串行处理中的相位累积，并允许独立混合每个频段。</p>
+    <table>
+      <thead><tr><th>阶段</th><th>组件</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td>低音</td><td>软/紧低通 + 前馈压缩机</td><td>低频塑形和动态控制</td></tr>
+        <tr><td>中高音</td><td>高通/全通解蒙蔽对</td><td>中高频清晰度和分离度</td></tr>
+        <tr><td>闪耀</td><td>高频搁架/峰值 EQ</td><td>高频空气感和亮度</td></tr>
+        <tr><td>立体声</td><td>旁路高通/全通滤波器</td><td>无相位问题的立体声宽度</td></tr>
+        <tr><td>温暖</td><td>2× 过采样的温和 tanh 饱和度（并行）</td><td>模拟粘合和谐波内容</td></tr>
+        <tr><td>旁路</td><td>硬旁路开关</td><td>干信号直通</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="parameters-zh">
+  <div class="container">
+    <h2>参数参考</h2>
+    <table>
+      <thead><tr><th>参数</th><th>范围</th><th>默认值</th><th>单位</th><th>描述</th></tr></thead>
+      <tbody>
+        <tr><td>低音增益</td><td>0 – 1</td><td>0.4</td><td>线性</td><td>低音增益级别</td></tr>
+        <tr><td>低音音色</td><td>0 – 1</td><td>0.5</td><td>线性</td><td>低音软/紧特性</td></tr>
+        <tr><td>低音压缩阈值</td><td>-30 – 0</td><td>-15</td><td>dB</td><td>低音压缩机阈值</td></tr>
+        <tr><td>中高音调</td><td>1000 – 10000</td><td>3500</td><td>Hz</td><td>中高音调频率</td></tr>
+        <tr><td>处理混合</td><td>0 – 1</td><td>0.35</td><td>线性</td><td>并行处理混合量</td></tr>
+        <tr><td>闪耀频率</td><td>2000 – 12000</td><td>4000</td><td>Hz</td><td>闪耀 EQ 频率</td></tr>
+        <tr><td>闪耀强度</td><td>0 – 12</td><td>3</td><td>dB</td><td>闪耀 EQ 强度</td></tr>
+        <tr><td>立体声宽度</td><td>0 – 1</td><td>0.3</td><td>线性</td><td>立体声宽度量</td></tr>
+        <tr><td>温暖</td><td>0 – 1</td><td>0</td><td>线性</td><td>模拟温暖饱和度</td></tr>
+        <tr><td>旁路</td><td>0 – 1</td><td>0</td><td>布尔值</td><td>绕过所有处理</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — 根据 GNU 通用公共许可证 v3.0 发布。</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub 仓库</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC 框架</a></p>
+  </div>
+</footer>
+</body>
+</html>

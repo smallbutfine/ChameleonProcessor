@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Concepts</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">Concepts & Psychoacoustic Design</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="manual.html">Manual</a>
+      <a href="concepts.html">Concepts</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html">Download</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="psychoacoustics">
+  <div class="container">
+    <h2>Psychoacoustic Design</h2>
+    <p>ChameleonProcessor is built around psychoacoustic principles rather than surgical correction. Each section targets a specific aspect of human hearing:</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Bass Management</h3>
+        <p>The soft/tight switch selects between a gentle lowpass and a tighter filter, while the compressor controls dynamic low-end behavior — letting you shape perceived weight without simply boosting or cutting bass.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Mid-High Demasking</h3>
+        <p>A high-pass / all-pass pair in the mid-high band reduces masking between instruments, improving separation and perceived clarity.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Sparkle Shelf</h3>
+        <p>A high-shelf with peaking behavior adds perceived air and "expensiveness" in the 2–8 kHz range where human hearing is most sensitive to presence.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Stereo Width</h3>
+        <p>Sidechain filtering widens the stereo image by decorrelating the side channel, creating a wider soundstage without collapsing to mono.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Analog Warmth</h3>
+        <p>2× oversampled gentle tanh saturation, blended in parallel — adds harmonic content and glue without harsh digital clipping.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="topology">
+  <div class="container">
+    <h2>Parallel Processing Topology</h2>
+    <p>ChameleonProcessor uses a parallel processing architecture — each band processes independently and mixes at the output. This avoids serial phase accumulation and allows each stage to be blended independently via the Process Mix control.</p>
+    <div class="note">
+      <strong>Why parallel?</h3>
+      <p>Serial processing chains accumulate phase shift at each stage. Parallel processing keeps each band's phase relationship intact while still allowing creative blending.</p>
+    </div>
+  </div>
+</section>
+
+<section id="warmth">
+  <div class="container">
+    <h2>Analog Warmth</h2>
+    <p>The Warmth control uses 2× oversampled gentle tanh saturation blended in parallel. Oversampling prevents aliasing artifacts, and parallel blending lets you dial in just the right amount of harmonic content without destroying the original signal.</p>
+    <div class="note">
+      <strong>Why 2× oversampling?</h3>
+      <p>Saturation generates harmonics that can extend beyond the Nyquist frequency, causing aliasing. 2× oversampling pushes these artifacts higher, where they're easier to filter out.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stereo">
+  <div class="container">
+    <h2>Stereo Width</h2>
+    <p>Sidechain filtering widens the stereo image by decorrelating the side channel. This creates a wider soundstage without collapsing to mono — important for broadcast and club playback.</p>
+    <div class="warning">
+      <strong>Warning:</h3>
+      <p>Excessive width can cause phase issues when summed to mono. Always check your mix in mono after applying stereo width.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Released under the GNU Affero General Public License v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub Repository</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC Framework</a></p>
+  </div>
+</footer>
+</body>
+</html>

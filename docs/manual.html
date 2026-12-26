@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — User Manual</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">User Manual</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="manual.html">Manual</a>
+      <a href="concepts.html">Concepts</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html">Download</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="installation">
+  <div class="container">
+    <h2>Installation</h2>
+    <h3>VST3 (Windows)</h3>
+    <ol>
+      <li>Download the latest <code>ChameleonProcessor-0.1.0-Windows-Setup.exe</code> from the <a href="download.html">Download</a> page.</li>
+      <li>Run the installer and follow the prompts.</li>
+      <li>The plugin installs to <code>C:\Program Files\Common Files\VST3\ChameleonProcessor.vst3</code>.</li>
+      <li>Rescan your DAW's plugin folder to detect ChameleonProcessor.</li>
+    </ol>
+    <h3>Standalone</h3>
+    <ol>
+      <li>Download the Standalone executable from the <a href="download.html">Download</a> page.</li>
+      <li>Run the executable — no installation required.</li>
+      <li>Connect your audio interface and start processing.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="quick-start">
+  <div class="container">
+    <h2>Quick Start</h2>
+    <ol>
+      <li><strong>Load the plugin</strong> in your DAW or launch the Standalone.</li>
+      <li><strong>Set Bass Gain</strong> — adjust the low-end level to taste.</li>
+      <li><strong>Choose Bass Sound</strong> — Soft for smooth, Tight for controlled low end.</li>
+      <li><strong>Set Bass Comp Thresh</strong> — threshold for the bass compressor.</li>
+      <li><strong>Tune Mid-Hi</strong> — adjust the mid-high demasking frequency.</li>
+      <li><strong>Set Process Mix</strong> — blend the parallel processed signal.</li>
+      <li><strong>Add Sparkle</strong> — set Freq and Intensity for top-end air.</li>
+      <li><strong>Adjust Stereo Width</strong> — widen the image without collapsing to mono.</li>
+      <li><strong>Add Warmth</strong> — gentle analog saturation for glue and character.</li>
+      <li><strong>Toggle Bypass</strong> — compare processed vs. dry signal.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="parameters">
+  <div class="container">
+    <h2>Parameter Reference</h2>
+    <table>
+      <thead><tr><th>Parameter</th><th>Range</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bass Gain</strong></td><td>0 – 1</td><td>0.4</td><td>Bass gain stage level. Controls the overall bass output gain.</td></tr>
+        <tr><td><strong>Bass Sound</strong></td><td>0 – 1</td><td>0.5</td><td>Soft/Tight character selector. Soft = gentle lowpass, Tight = controlled filter.</td></tr>
+        <tr><td><strong>Bass Comp Thresh</strong></td><td>-30 – 0 dB</td><td>-15 dB</td><td>Bass compressor threshold. Lower = more compression.</td></tr>
+        <tr><td><strong>Mid-Hi Tune</strong></td><td>1000 – 10000 Hz</td><td>3.5 kHz</td><td>Mid-high demasking tuning frequency.</td></tr>
+        <tr><td><strong>Process Mix</strong></td><td>0 – 1</td><td>0.35</td><td>Parallel process mix amount. 0 = dry, 1 = fully processed.</td></tr>
+        <tr><td><strong>Sparkle Freq</strong></td><td>2000 – 12000 Hz</td><td>4 kHz</td><td>Sparkle EQ center frequency.</td></tr>
+        <tr><td><strong>Sparkle Intensity</strong></td><td>0 – 12 dB</td><td>3 dB</td><td>Sparkle EQ gain amount.</td></tr>
+        <tr><td><strong>Stereo Width</strong></td><td>0 – 1</td><td>0.3</td><td>Stereo width amount. 0 = no widening, 1 = maximum.</td></tr>
+        <tr><td><strong>Warmth</strong></td><td>0 – 1</td><td>0</td><td>Analog warmth saturation amount. 2× oversampled tanh.</td></tr>
+        <tr><td><strong>Bypass</strong></td><td>OFF / ON</td><td>OFF</td><td>Bypass all processing. When ON, signal passes through unchanged.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="metering">
+  <div class="container">
+    <h2>Metering</h2>
+    <p>ChameleonProcessor features input and output VU meters with the following zones:</p>
+    <table>
+      <thead><tr><th>Zone</th><th>Color</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Safe</td><td>Amber</td><td>Normal operating level</td></tr>
+        <tr><td>Warn</td><td>Amber-Orange</td><td>Approaching clipping</td></tr>
+        <tr><td>Clip</td><td>Red</td><td>Signal is clipping — reduce gain</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="container">
+    <h2>Typical Workflow</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Bass Shaping</h3>
+        <p>Set Bass Gain first, then choose Soft or Tight sound. Adjust Comp Thresh to control dynamic low end.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Mid-Hi Clarity</h3>
+        <p>Tune Mid-Hi to find masking frequencies, then adjust Process Mix to blend the demasked signal.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Top-End Air</h3>
+        <p>Set Sparkle Freq around 4 kHz and add Intensity for presence and definition.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Stereo Image</h3>
+        <p>Adjust Stereo Width for width — check mono compatibility.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Analog Glue</h3>
+        <p>Add Warmth for gentle saturation that glues the mix together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Released under the GNU Affero General Public License v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub Repository</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC Framework</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Концепции</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">Концепции и психоакустический дизайн</p>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="manual.html">Руководство</a>
+      <a href="concepts.html">Концепции</a>
+      <a href="docs.html">Документация</a>
+      <a href="download.html">Загрузка</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="psychoakustika">
+  <div class="container">
+    <h2>Психоакустический дизайн</h2>
+    <p>ChameleonProcessor построен вокруг психоакустических принципов, а не хирургической коррекции. Каждый раздел нацелен на определенный аспект человеческого слуха:</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Управление басами</h3>
+        <p>Переключатель мягкий/плотный выбирает между мягким фильтром нижних частот и более плотным фильтром, а компрессор контролирует динамическое поведение низких частот — позволяя формировать воспринимаемый вес без простого повышения или понижения басов.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Размаскирование средне-высоких частот</h3>
+        <p>Пара высокочастотный / всепроходный фильтр в диапазоне средне-высоких частот уменьшает маскирование между инструментами, улучшая разделение и воспринимаемую ясность.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Верхняя полка</h3>
+        <p>Верхняя полка с пиковым поведением добавляет воспринимаемый воздух и "блеск" в диапазоне 2–8 кГц, где человеческое слух наиболее чувствительно к присутствию.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Стереоширина</h3>
+        <p>Боковой фильтр высоких частот / всепроходный фильтр расширяет стереоизображение за счет декорреляции бокового канала, создавая более широкую звуковую сцену без сведения в моно.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Аналоговое тепло</h3>
+        <p>2-кратно дискретизированное мягкое танх насыщение, смешанное параллельно — добавляет гармонический контент и клей без резкого цифрового клиппинга.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="параллельная-топология">
+  <div class="container">
+    <h2>Параллельная топология обработки</h2>
+    <p>ChameleonProcessor использует параллельную архитектуру обработки — каждая полоса обрабатывается независимо и смешивается на выходе через регулятор смешивания процесса. Это избегает накопления фазового сдвига в последовательной цепи и позволяет смешивать каждую полосу независимо через регулятор смешивания процесса.</p>
+    <div class="note">
+      <strong>Почему параллельно?</strong>
+      <p>Последовательные цепи обработки накапливают фазовый сдвиг на каждом этапе. Параллельная обработка сохраняет фазовое отношение каждой полосы, при этом позволяя творческое смешивание.</p>
+    </div>
+  </div>
+</section>
+
+<section id="аналоговое-тепло">
+  <div class="container">
+    <h2>Аналоговое тепло</h2>
+    <p>Регулятор Warmth использует 2-кратно дискретизированное мягкое насыщение тангенса, смешанное параллельно. Дискретизация предотвращает артефакты алиасинга, а параллельное смешивание позволяет дозировать количество гармоник без уничтожения исходного сигнала.</p>
+    <div class="note">
+      <strong>Почему 2-кратная дискретизация?</strong>
+      <p>Насыщение генерирует гармоники, которые могут выходить за пределы частоты Найквиста, вызывая алиасинг. 2-кратная дискретизация перемещает эти артефакты на более высокие частоты, где их легче отфильтровать.</p>
+    </div>
+  </div>
+</section>
+
+<section id="стереоширина">
+  <div class="container">
+    <h2>Стереоширина</h2>
+    <p>Боковой фильтр высоких частот расширяет стереоизображение за счет декорреляции бокового канала, создавая более широкую звуковую сцену без сведения в моно — важно для вещания и клубного воспроизведения.</p>
+    <div class="warning">
+      <strong>Предупреждение:</strong>
+      <p>Избыточная ширина может вызвать проблемы с фазой при сведении в моно. Всегда проверяйте ваш микс в моно после применения стереоширины.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Released under the GNU Affero General Public License v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub Repository</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC Framework</a></p>
+  </div>
+</footer>
+</body>
+</html>

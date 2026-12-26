@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — 用户手册</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">用户手册</p>
+    <nav>
+      <a href="index.html">主页</a>
+      <a href="manual.html">用户手册</a>
+      <a href="concepts.html">概念</a>
+      <a href="docs.html">文档</a>
+      <a href="download.html">下载</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+    </nav>
+  </div>
+</header>
+
+<section id="installation-zh">
+  <div class="container">
+    <h2>安装</h2>
+    <h3>VST3 (Windows)</h3>
+    <ol>
+      <li>从 <a href="download.html">下载页面</a> 下载最新的 <code>ChameleonProcessor-0.1.0-Windows-Setup.exe</code>。</li>
+      <li>运行安装程序并按照提示操作。</li>
+      <li>插件安装到 <code>C:\Program Files\Common Files\VST3\ChameleonProcessor.vst3</code>。</li>
+      <li>在您的 DAW 中重新扫描插件文件夹以检测 ChameleonProcessor。</li>
+    </ol>
+    <h3>独立版</h3>
+    <ol>
+      <li>从 <a href="download.html">下载页面</a> 下载独立版可执行文件。</li>
+      <li>运行可执行文件 — 无需安装。</li>
+      <li>连接您的音频接口并开始处理。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="quick-start-zh">
+  <div class="container">
+    <h2>快速入门</h2>
+    <ol>
+      <li><strong>加载插件</strong> — 在您的 DAW 中加载插件或启动独立版应用程序。</li>
+      <li><strong>拖动低音增益</strong> — 调整低音增益级别。</li>
+      <li><strong>选择低音音色</strong> — 软/紧低音音色。</li>
+      <li><strong>设置低音压缩阈值</td> — 低音压缩器阈值。</li>
+      <li><strong>调整中高音调</td> — 中高音调频率。</li>
+      <li><strong>设置处理混合</td> — 并行处理混合量。</li>
+      <li><strong>添加闪耀</td> — 调整闪耀频率和强度。</li>
+      <li><strong>调整立体声宽度</td> — 扩展立体声图像。</li>
+      <li><strong>添加温暖</td> — 模拟温暖饱和度。</li>
+      <li><strong>切换旁路</td> — 比较处理后和原始信号。</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — 根据 GNU 通用公共许可证 v3.0 发布。</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub 仓库</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC 框架</a></p>
+  </div>
+</footer>
+</body>
+</html>

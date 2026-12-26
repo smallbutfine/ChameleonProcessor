@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Manuel Utilisateur</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">Manuel Utilisateur</p>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="manual.html">Manuel</a>
+      <a href="concepts.html">Concepts</a>
+      <a href="docs.html">Documentation</a>
+      <a href="download.html">Téléchargement</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="installation">
+  <div class="container">
+    <h2>Installation</h2>
+    <h3>VST3 (Windows)</h3>
+    <ol>
+      <li>Téléchargez <code>ChameleonProcessor-0.1.0-Windows-Setup.exe</code> depuis la page <a href="download.html">Téléchargement</a>.</li>
+      <li>Exécutez l'installeur et suivez les instructions.</li>
+      <li>Le plugin s'installe dans <code>C:\Program Files\Common Files\VST3\ChameleonProcessor.vst3</code>.</li>
+      <li>Réanalysez le dossier de plugins de votre DAW pour détecter ChameleonProcessor.</li>
+    </ol>
+    <h3>Standalone</h3>
+    <ol>
+      <li>Téléchargez l'exécutable Standalone depuis la page <a href="download.html">Téléchargement</a>.</li>
+      <li>Exécutez l'exécutable — aucune installation requise.</li>
+      <li>Connectez votre interface audio et commencez le traitement.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="demarrage-rapide">
+  <div class="container">
+    <h2>Démarrage Rapide</h2>
+    <ol>
+      <li><strong>Chargez le plugin</strong> dans votre DAW ou lancez l'application Standalone.</li>
+      <li><strong>Réglage Bass Gain</strong> — ajustez le niveau des graves.</li>
+      <li><strong>Choix Bass Sound</strong> — Soft pour doux, Tight pour serré.</li>
+      <li><strong>Réglage Bass Comp Thresh</td> — seuil du compresseur de graves.</li>
+      <li><strong>Réglage Mid-Hi Tune</td> — fréquence de démasquage des médiums-aigus.</li>
+      <li><strong>Réglage Process Mix</td> — mélange du traitement parallèle.</li>
+      <li><strong>Ajout Sparkle</td> — réglez Freq et Intensity pour les aigus.</li>
+      <li><strong>Ajustement Stereo Width</td> — élargit l'image stéréo.</li>
+      <li><strong>Ajout Warmth</td> — saturation analogique douce.</li>
+      <li><strong>Bypass</td> — comparez le signal traité et sec.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Publié sous la licence GNU Affero General Public License v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">Dépôt GitHub</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">Framework APC</a></p>
+  </div>
+</footer>
+</body>
+</html>

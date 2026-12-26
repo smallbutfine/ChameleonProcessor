@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Documentation</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">Documentation Hub</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="manual.html">Manual</a>
+      <a href="concepts.html">Concepts</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html">Download</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="architecture">
+  <div class="container">
+    <h2>Architecture</h2>
+    <p>ChameleonProcessor uses a parallel processing topology — each band processes independently and mixes at the output via the Process Mix control. This avoids serial phase accumulation and allows flexible blending.</p>
+    <table>
+      <thead><tr><th>Stage</th><th>Component</th><th>Function</th></tr></thead>
+      <tbody>
+        <tr><td>Bass</td><td>Soft/Tight lowpass + feed-forward compressor</td><td>Low-end shaping and dynamic control</td></tr>
+        <tr><td>Mid-Hi</td><td>High-pass / all-pass demasking pair</td><td>Midrange clarity and separation</td></tr>
+        <tr><td>Sparkle</td><td>High-shelf / peaking EQ</td><td>Top-end air and presence</td></tr>
+        <tr><td>Stereo</td><td>Sidechain high-pass / all-pass</td><td>Stereo width without mono collapse</td></tr>
+        <tr><td>Warmth</td><td>2× oversampled tanh saturation (parallel)</td><td>Analog glue and harmonic content</td></tr>
+        <tr><td>Bypass</td><td>Hard bypass switch</td><td>Dry signal passthrough</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="parameters-docs">
+  <div class="container">
+    <h2>Parameter Reference</h2>
+    <table>
+      <thead><tr><th>Parameter</th><th>Range</th><th>Default</th><th>Units</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Bass Gain</td><td>0 – 1</td><td>0.4</td><td>linear</td><td>Bass gain stage level</td></tr>
+        <tr><td>Bass Sound</td><td>0 – 1</td><td>0.5</td><td>linear</td><td>Soft/Tight low-end character</td></tr>
+        <tr><td>Bass Comp Thresh</td><td>-30 – 0</td><td>-15</td><td>dB</td><td>Bass compressor threshold</td></tr>
+        <tr><td>Mid-Hi Tune</td><td>1000 – 10000</td><td>3500</td><td>Hz</td><td>Mid-high tuning frequency</td></tr>
+        <tr><td>Process Mix</td><td>0 – 1</td><td>0.35</td><td>linear</td><td>Parallel process mix amount</td></tr>
+        <tr><td>Sparkle Freq</td><td>2000 – 12000</td><td>4000</td><td>Hz</td><td>Sparkle EQ frequency</td></tr>
+        <tr><td>Sparkle Intensity</td><td>0 – 12</td><td>3</td><td>dB</td><td>Sparkle EQ intensity</td></tr>
+        <tr><td>Stereo Width</td><td>0 – 1</td><td>0.3</td><td>linear</td><td>Stereo width amount</td></tr>
+        <tr><td>Warmth</td><td>0 – 1</td><td>0</td><td>linear</td><td>Analog warmth saturation</td></tr>
+        <tr><td>Bypass</td><td>0 – 1</td><td>0</td><td>boolean</td><td>Bypass all processing</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="presets">
+  <div class="container">
+    <h2>Factory Presets</h2>
+    <table>
+      <thead><tr><th>Preset</th><th>Pack</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Acoustic Guitar</td><td>Factory</td><td>Fingerpicked and strummed acoustic with body-weight lows and string definition</td></tr>
+        <tr><td>Bass Instrument</td><td>Factory</td><td>Focused low end with compressor controlling boom</td></tr>
+        <tr><td>Drum Bus Punch</td><td>Factory</td><td>Tight punchy drums with attack-forward compression</td></tr>
+        <tr><td>Init</td><td>Factory</td><td>Clean starting point</td></tr>
+        <tr><td>Mastering Glue</td><td>Factory</td><td>Gentle bus processing for cohesive mixes</td></tr>
+        <tr><td>Mix Bus Open</td><td>Factory</td><td>Open, wide mix bus with airy top end</td></tr>
+        <tr><td>Piano</td><td>Factory</td><td>Weighted keys with sparkle and warmth</td></tr>
+        <tr><td>Synth Width</td><td>Factory</td><td>Wide stereo image for pad and synth tracks</td></tr>
+        <tr><td>Vocal Presence</td><td>Factory</td><td>Forward vocal with demasked presence</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="technical">
+  <div class="container">
+    <h2>Technical Details</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Formats</td><td>VST3, Standalone (CLAP opt-in)</td></tr>
+        <tr><td>Platforms</td><td>Windows (WebView2 UI), macOS, Linux</td></tr>
+        <tr><td>UI Framework</td><td>WebView2, vintage black faceplate, amber accents</td></tr>
+        <tr><td>UI Scaling</td><td>Aspect-locked, 0.5×–3.0×</td></tr>
+        <tr><td>Architecture</td><td>Parallel processing topology</td></tr>
+        <tr><td>Oversampling</td><td>2× polyphase IIR on warmth stage</td></tr>
+        <tr><td>Parameter Smoothing</td><td>Anti-zipper on all controls</td></tr>
+        <tr><td>Presets</td><td>17 factory presets</td></tr>
+        <tr><td>License</td><td>GNU AGPLv3</td></tr>
+        <tr><td>Copyright</td><td>Martin Haverland, 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Released under the GNU Affero General Public License v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub Repository</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC Framework</a></p>
+  </div>
+</footer>
+</body>
+</html>

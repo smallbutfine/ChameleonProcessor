@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — 概念</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">概念与心理声学设计</p>
+    <nav>
+      <a href="index.html">主页</a>
+      <a href="manual.html">用户手册</a>
+      <a href="concepts.html">概念</a>
+      <a href="docs.html">文档</a>
+      <a href="download.html">下载</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+    </nav>
+  </div>
+</header>
+
+<section id="psychoacoustics-zh">
+  <div class="container">
+    <h2>心理声学设计</h2>
+    <p>ChameleonProcessor 基于心理声学原理而非手术式校正构建。每个部分针对人类听觉的特定方面：</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>低音管理</h3>
+        <p>软/紧开关在柔和低通和更紧凑的低通之间选择，而压缩机控制低频的动态行为——让您在不简单增强或削减低音的情况下塑造感知重量。</p>
+      </div>
+      <div class="feature-card">
+        <h3>中高频解蒙蔽</h3>
+        <p>中高频带中的高通/全通对减少乐器间的掩蔽，提高分离度和感知清晰度。</p>
+      </div>
+      <div class="feature-card">
+        <h3>闪耀高频搁架</h3>
+        <p>带峰值的高频搁架在 2–8 kHz 范围内增加感知的空气感和“光泽”，这是人类听觉最敏感的存在感频率范围。</p>
+      </div>
+      <div class="feature-card">
+        <h3>立体声宽度</h3>
+        <p>旁路高通/全通滤波器通过去相关旁路声道来扩展立体声图像，创建更宽的声场而不会在单声道中坍塌。</p>
+      </div>
+      <div class="feature-card">
+        <h3>模拟温暖</h3>
+        <p>2× 过采样的温和 tanh 饱和度，并行混合——添加谐波内容和粘合度，而不会产生严厉的数字削波。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parallel-topology-zh">
+  <div class="container">
+    <h2>并行处理拓扑</h2>
+    <p>ChameleonProcessor 使用并行处理架构——每个频段独立处理并通过过程混合控制器在输出处混合。这避免了串行链中的相位累积，并允许通过过程混合控制器独立混合每个频段。</p>
+    <div class="note">
+      <strong>为什么选择并行？</strong>
+      <p>串行处理链在每个阶段累积相位偏移。并行处理保持每个频段的相位关系，同时允许创造性混合。</p>
+    </div>
+  </div>
+</section>
+
+<section id="analog-warmth-zh">
+  <div class="container">
+    <h2>模拟温暖</h2>
+    <p>温暖控制使用 2× 过采样的温和 tanh 饱和度，并行混合。过采样防止混叠伪影，并行混合允许您调谐谐波含量而不破坏原始信号。</p>
+    <div class="note">
+      <strong>为什么使用 2× 过采样？</strong>
+      <p>饱和度产生可能超出奈奎斯特频率的谐波，导致混叠伪影。2× 过采样将这些伪影移至更高频率，更容易滤除。</p>
+    </div>
+  </div>
+</section>
+
+<section id="stereo-width-zh">
+  <div class="container">
+    <h2>立体声宽度</h2>
+    <p>旁路高通/全通滤波器通过去相关旁路声道来扩展立体声图像，创建更宽的声场而不会在单声道中坍塌——对广播和俱乐部播放很重要。</p>
+    <div class="warning">
+      <strong>警告：</strong>
+      <p>过度宽度在单声道合并时可能导致相位问题。在应用立体声宽度后，请务必在单声道中检查您的混音。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — 根据 GNU 通用公共许可证 v3.0 发布。</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub 仓库</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC 框架</a></p>
+  </div>
+</footer>
+</body>
+</html>

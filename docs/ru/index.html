@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Психоакустический эквалайзер и стерео-усилитель</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">Психоакустический эквалайзер и стерео-усилитель с аналоговым характером</p>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="manual.html">Руководство</a>
+      <a href="concepts.html">Концепции</a>
+      <a href="docs.html">Документация</a>
+      <a href="download.html">Загрузка</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="obzor">
+  <div class="container">
+    <h2>Обзор</h2>
+    <p>ChameleonProcessor — это чистый эквалайзер и стерео-процессор, построенный на параллельной топологии типа Vitalizer — без этапа лампового усилителя. Он формирует низкие частоты, размаскирует средние-высокие, добавляет контролируемый верхний блеск, расширяет стереоизображение и смешивает мягкое аналоговое тепло.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>BASS</h3>
+        <p>Мягкая/плотная сеть низких частот с компрессором прямой связи — приглушает гул или добавляет тело без грязи.</p>
+      </div>
+      <div class="feature-card">
+        <h3>MID-HI</h3>
+        <p>Пара высокочастотный фильтр / всепроходный фильтр размаскирования — очищает загруженность средне-высоких частот и восстанавливает ясность.</p>
+      </div>
+      <div class="feature-card">
+        <h3>SPARKLE</h3>
+        <p>Верхняя полоса / пиковый EQ — добавляет воздух и присутствие около 4 кГц.</p>
+      </div>
+      <div class="feature-card">
+        <h3>STEREO</h3>
+        <p>Боковой высокочастотный / всепроходный фильтр — расширяет стереоизображение без проблем с фазой.</p>
+      </div>
+      <div class="feature-card">
+        <h3>OUTPUT</h3>
+        <p>Насыщение тепла (tanh с 2-кратным дискретированием) + обход + измерители уровня входа/выхода.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Released under the GNU Affero General Public License v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub Repository</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC Framework</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Загрузка</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">Загрузка</p>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="manual.html">Руководство</a>
+      <a href="concepts.html">Концепции</a>
+      <a href="docs.html">Документация</a>
+      <a href="download.html">Загрузка</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="скачивание">
+  <div class="container">
+    <h2>Загрузка</h2>
+    <p>Скачайте последнюю версию ChameleonProcessor на странице <a href="https://github.com/smallbutfine/ChameleonProcessor/releases">Releases</a> на GitHub:</p>
+
+    <table>
+      <thead><tr><th>Файл</th><th>Описание</th><th>Размер</th></tr></thead>
+      <tbody>
+        <tr><td><code>ChameleonProcessor-0.1.0-Windows-Setup.exe</code></td><td>Инсталлятор Windows VST3 + Standalone</td><td>~9.5 МБ</td></tr>
+        <tr><td><code>ChameleonProcessor-0.1.0-Windows.zip</code></td><td>Переносимый ZIP-архив Windows</td><td>~9.0 МБ</td></tr>
+      </tbody>
+    </table>
+
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor/releases/latest" class="btn">Скачать из Releases</a></p>
+
+    <div class="note">
+      <strong>Примечание:</strong> Инсталлятор Windows включает форматы VST3 и Standalone. ZIP содержит те же файлы для ручной установки.
+    </div>
+  </div>
+</section>
+
+<section id="установка-windows">
+  <div class="container">
+    <h2>Установка в Windows</h2>
+    <ol>
+      <li>Скачайте <code>ChameleonProcessor-0.1.0-Windows-Setup.exe</code> со страницы <a href="https://github.com/smallbutfine/ChameleonProcessor/releases">Releases</a>.</li>
+      <li>Запустите инсталлятор и следуйте инструкциям.</li>
+      <li>Плагин устанавливается в <code>C:\Program Files\Common Files\VST3\ChameleonProcessor.vst3</code>.</li>
+      <li>Исполняемый файл Standalone устанавливается в <code>C:\Program Files\ChameleonProcessor\</code>.</li>
+      <li>Пересканируйте папку плагинов вашего DAW для обнаружения ChameleonProcessor.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="требования-системы">
+  <div class="container">
+    <h2>Системные требования</h2>
+    <table>
+      <thead><tr><th>Компонент</th><th>Требование</th></tr></thead>
+      <tbody>
+        <tr><td>Операционная система</td><td>Windows 10 или более новая (64-бит)</td></tr>
+        <tr><td>Процессор</td><td>Intel Core i3 или эквивалент, 2.0 ГГц+</td></tr>
+        <tr><td>Память</td><td>4 ГБ ОЗУ минимум (8 ГБ рекомендуется)</td></tr>
+        <tr><td>Дисковое пространство</td><td>100 МБ свободного места</td></tr>
+        <tr><td>Дисплей</td><td>Разрешение не менее 1280 × 720</td></tr>
+        <tr><td>Аудио</td><td>Аудиоинтерфейс с поддержкой ASIO рекомендуется</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="хосты">
+  <div class="container">
+    <h2>Поддерживаемые хосты</h2>
+    <p>ChameleonProcessor VST3 работает с любым хостом, поддерживающим VST3, включая:</p>
+    <ul>
+      <li>Ableton Live</li>
+      <li>Bitwig Studio</li>
+      <li>Cubase / Nuendo</li>
+      <li>FL Studio</li>
+      <li>Logic Pro (через обертку VST3)</li>
+      <li>Reaper</li>
+      <li>Studio One</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Released under the GNU Affero General Public License v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">GitHub Repository</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC Framework</a></p>
+  </div>
+</footer>
+</body>
+</html>

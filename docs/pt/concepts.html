@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonProcessor — Conceitos</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.crossbar {
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+.crossbar a {
+  color: #8b949e;
+  text-decoration: none;
+  padding: 4px 10px;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.crossbar a:hover {
+  color: #ffb000;
+}
+.crossbar-sep {
+  color: #30363d;
+  margin: 0 6px;
+}
+</style>
+</head>
+<body>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+</div>
+
+<header>
+  <div class="container">
+    <h1>CHAMELEON<span class="accent">PROCESSOR</span></h1>
+    <p class="subtitle">Conceitos e Design Psicoacústico</p>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="manual.html">Manual</a>
+      <a href="concepts.html">Conceitos</a>
+      <a href="docs.html">Documentação</a>
+      <a href="download.html">Download</a>
+      <a href="../index.html">EN</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="ru/index.html">RU</a>
+      <a href="zh/index.html">ZH</a>
+    </nav>
+  </div>
+</header>
+
+<section id="design-psicoacustico">
+  <div class="container">
+    <h2>Design Psicoacústico</h2>
+    <p>O ChameleonProcessor é construído em torno de princípios psicoacústicos em vez de correção cirúrgica. Cada seção aponta para um aspecto específico da audição humana:</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Gestão de Graves</h3>
+        <p>O interruptor suave/firme seleciona entre um passa-baixo suave e um filtro mais apertado, enquanto o compressor controla o comportamento dinâmico dos graves — permitindo moldar o peso percebido sem simplesmente aumentar ou diminuir os graves.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Desmascaramento de Médios-Altos</h3>
+        <p>Um par de passa-alto / tudo-passo na banda de médios-altos reduz o mascaramento entre instrumentos, melhorando a separação e a clareza percebida.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Estante de Brilho</h3>
+        <p>Um estante de agudos com comportamento de pico adiciona ar percebido e "brilho" na faixa de 2–8 kHz onde a audição humana é mais sensível à presença.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Largura Estéreo</h3>
+        <p>O filtramento de canal lateral amplia a imagem estéreo decorrelacionando o canal lateral, criando um cenário sonoro mais amplo sem colapsar em mono.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Calor Analógico</h3>
+        <p>Saturação tanh suave com 2× sobremostragem, misturada em paralelo — adiciona conteúdo harmônico e cola sem distorção digital agressiva.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="topologia-paralela">
+  <div class="container">
+    <h2>Topologia de Processamento Paralelo</h2>
+    <p>O ChameleonProcessor usa uma arquitetura de processamento paralelo — cada banda processa de forma independente e se mistura na saída através do controle de mistura de processo. Isso evita o acúmulo de fase em série e permite misturar cada banda independentemente através do controle de mistura de processo.</p>
+    <div class="note">
+      <strong>Por que paralelo?</strong>
+      <p>Cadeias de processamento em série acumulam deslocamento de fase em cada estágio. O processamento paralelo preserva o relacionamento de fase de cada banda enquanto ainda permite mistura criativa.</p>
+    </div>
+  </div>
+</section>
+
+<section id="calor-analogico">
+  <div class="container">
+    <h2>Calor Analógico</h2>
+    <p>O controle de Calor utiliza saturação tanh suave com 2× sobremostragem, misturada em paralelo. O sobremostragem evita artefatos de aliasing, e a mistura paralela permite dosar a quantidade de conteúdo harmônico sem destruir o sinal original.</p>
+    <div class="note">
+      <strong>Por que 2× sobremostragem?</strong>
+      <p>A saturação gera harmônicos que podem se estender além da frequência de Nyquist, causando aliasing. O sobremostragem 2× desloca esses artefatos para frequências mais altas, onde são mais fáceis de filtrar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="largura-estereo">
+  <div class="container">
+    <h2>Largura Estéreo</h2>
+    <p>O filtramento de canal lateral amplia a imagem estéreo decorrelacionando o canal lateral, criando um cenário sonoro mais amplo sem colapsar em mono — importante para transmissão e clubes.</p>
+    <div class="warning">
+      <strong>Aviso:</strong>
+      <p>Largura excessiva pode causar problemas de fase quando somado em mono. Sempre verifique sua mistura em mono após aplicar a largura estéreo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ChameleonProcessor — Publicado sob a Licença Pública Geral Affero de GNU v3.0.</p>
+    <p><a href="https://github.com/smallbutfine/ChameleonProcessor">Repositório GitHub</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">Framework APC</a></p>
+  </div>
+</footer>
+</body>
+</html>
