@@ -40,7 +40,7 @@ ChameleonProcessor is built around psychoacoustic principles rather than surgica
 
 ## Technical details
 
-- **Formats:** VST3, Standalone (CLAP opt-in)
+- **Formats:** VST3, AU, Standalone (CLAP opt-in)
 - **Platform:** Windows (WebView2 UI), macOS, Linux (via GitHub Actions)
 - **UI:** Resizable WebView2 interface, vintage black faceplate with white silkscreen and amber accents, aspect-locked scaling (0.5×–3.0×)
 - **Architecture:** Parallel processing topology — each band processes independently and mixes at the output, avoiding serial phase accumulation
