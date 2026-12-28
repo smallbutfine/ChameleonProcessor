@@ -1,14 +1,20 @@
 # ChameleonProcessor — JUCE plugin with WebView2 UI
 # Standalone build: vendors JUCE (submodule) + APC framework headers (common/)
 cmake_minimum_required(VERSION 3.22)
-project(ChameleonProcessor VERSION 0.1.0 LANGUAGES C CXX)
+project(ChameleonProcessor VERSION 0.1.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# JUCE is a git submodule at _tools/JUCE
-set(JUCE_MODULE_PATH "${CMAKE_SOURCE_DIR}/_tools/JUCE/modules")
-find_package(JUCE)
+# JUCE is a git submodule at _tools/JUCE — load it into this build.
+# (find_package(JUCE) never worked here: nothing installs a JUCEConfig.cmake,
+#  so juce_add_plugin and every juce:: target were undefined.)
+if(NOT EXISTS "${CMAKE_SOURCE_DIR}/_tools/JUCE/CMakeLists.txt")
+    message(FATAL_ERROR
+        "JUCE submodule not found at _tools/JUCE. "
+        "Run: git submodule update --init --recursive")
+endif()
+add_subdirectory(_tools/JUCE EXCLUDE_FROM_ALL)
 
 # ============================================
 # OPTIONAL FEATURES
@@ -35,14 +41,6 @@ add_definitions(-DJUCE_VST3_CAN_REPLACE_VST2=0)
 add_definitions(-D_USE_MATH_DEFINES=1)
 
 # ============================================
-# UI KIT (APC WebView bridge)
-# ============================================
-if(ChameleonProcessor_UI_KIT)
-    target_include_directories(ChameleonProcessor PRIVATE "${CMAKE_SOURCE_DIR}/common")
-    target_compile_definitions(ChameleonProcessor PUBLIC APC_UI_KIT=1)
-endif()
-
-# ============================================
 # PLUGIN TARGET
 # ============================================
 juce_add_plugin (ChameleonProcessor
@@ -51,12 +49,28 @@ juce_add_plugin (ChameleonProcessor
     PLUGIN_CODE ChmP
     FORMATS VST3 AU Standalone
     PRODUCT_NAME "ChameleonProcessor"
-    VERSION 0.1.0
+    VERSION 0.1.1
     NEEDS_WEBVIEW2 TRUE
+    NEEDS_WEB_BROWSER TRUE
 )
 
+# UI KIT (APC WebView bridge) — must come after juce_add_plugin created the target
+if(ChameleonProcessor_UI_KIT)
+    target_compile_definitions(ChameleonProcessor PUBLIC APC_UI_KIT=1)
+endif()
+
 # CLAP (requires clap-juce-extensions submodule — ON by default in standalone)
-if(ChameleonProcessor_ENABLE_CLAP AND COMMAND clap_juce_extensions_plugin)
+# Formerly guarded by COMMAND clap_juce_extensions_plugin, but the extension was
+# never add_subdirectory()'d, so the command never existed and the
+# ChameleonProcessor_CLAP target the CI workflow builds was never created.
+if(ChameleonProcessor_ENABLE_CLAP)
+    if(NOT EXISTS "${CMAKE_SOURCE_DIR}/_tools/clap-juce-extensions/CMakeLists.txt")
+        message(FATAL_ERROR
+            "clap-juce-extensions submodule not found. Run: "
+            "git submodule update --init --recursive "
+            "(or configure with -DChameleonProcessor_ENABLE_CLAP=OFF)")
+    endif()
+    add_subdirectory(_tools/clap-juce-extensions EXCLUDE_FROM_ALL)
     clap_juce_extensions_plugin (TARGET ChameleonProcessor
         CLAP_ID "com.smallbutfine.chameleonprocessor"
         CLAP_FEATURES audio-effect)

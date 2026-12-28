@@ -2,120 +2,151 @@ name: Build and Release
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches: [main]
+    tags: ['v*']
+  pull_request:
   workflow_dispatch:
     inputs:
       platforms:
         description: 'Platforms to build (windows,macos,linux,all)'
         default: 'all'
 
+# Default to read-only; the release job below explicitly opts in to write.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
 jobs:
   build-windows:
-    if: >
-      github.ref_type == 'tag' ||
-      (github.event_name == 'workflow_dispatch' &&
-       (github.event.inputs.platforms == 'all' || contains(github.event.inputs.platforms, 'windows')))
-    runs-on: windows-latest
+    # Run on every push/PR/tag; workflow_dispatch may restrict platforms.
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      github.event.inputs.platforms == 'all' ||
+      contains(github.event.inputs.platforms, 'windows')
+    # Pinned: windows-latest has drifted past VS2022; the toolchain below
+    # (MSVC + Ninja) is what windows-2022 ships.
+    runs-on: windows-2022
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
+          # JUCE + clap-juce-extensions (+ its nested clap/clap-helpers).
           submodules: recursive
       - uses: ilammy/msvc-dev-cmd@v1
       - name: Configure CMake
-        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-      - name: Build VST3
-        run: cmake --build build --config Release --target ChameleonProcessor_VST3
-      - name: Build Standalone
-        run: cmake --build build --config Release --target ChameleonProcessor_Standalone
-      - name: Build CLAP
-        run: cmake --build build --config Release --target ChameleonProcessor_CLAP
+        # Ninja (preinstalled on the runner) instead of a VS generator
+        # version that may not exist on newer images.
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: |
+          cmake --build build --target ChameleonProcessor_VST3
+          cmake --build build --target ChameleonProcessor_Standalone
+          cmake --build build --target ChameleonProcessor_CLAP
+      - name: Package
+        shell: pwsh
+        run: >-
+          Compress-Archive
+          -Path build/ChameleonProcessor_artefacts/Release/*
+          -DestinationPath ChameleonProcessor-windows.zip
       - uses: actions/upload-artifact@v4
         with:
           name: windows-ChameleonProcessor
-          path: build/*_artefacts/Release/*
+          path: ChameleonProcessor-windows.zip
+          if-no-files-found: error
 
   build-macos:
-    if: >
-      github.ref_type == 'tag' ||
-      (github.event_name == 'workflow_dispatch' &&
-       (github.event.inputs.platforms == 'all' || contains(github.event.inputs.platforms, 'macos')))
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      github.event.inputs.platforms == 'all' ||
+      contains(github.event.inputs.platforms, 'macos')
     runs-on: macos-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
       - name: Configure CMake
-        run: cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
-      - name: Build All
+        run: >-
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+      - name: Build
         run: |
-          cmake --build build --config Release --target ChameleonProcessor_VST3
-          cmake --build build --config Release --target ChameleonProcessor_AU
-          cmake --build build --config Release --target ChameleonProcessor_CLAP
-          cmake --build build --config Release --target ChameleonProcessor_Standalone
+          cmake --build build --target ChameleonProcessor_VST3
+          cmake --build build --target ChameleonProcessor_AU
+          cmake --build build --target ChameleonProcessor_CLAP
+          cmake --build build --target ChameleonProcessor_Standalone
+      - name: Package
+        run: |
+          cd build/ChameleonProcessor_artefacts/Release
+          zip -r "$GITHUB_WORKSPACE/ChameleonProcessor-macos.zip" .
       - uses: actions/upload-artifact@v4
         with:
           name: macos-ChameleonProcessor
-          path: build/*_artefacts/Release/*
+          path: ChameleonProcessor-macos.zip
+          if-no-files-found: error
 
   build-linux:
-    if: >
-      github.ref_type == 'tag' ||
-      (github.event_name == 'workflow_dispatch' &&
-       (github.event.inputs.platforms == 'all' || contains(github.event.inputs.platforms, 'linux')))
-    runs-on: ubuntu-latest
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      github.event.inputs.platforms == 'all' ||
+      contains(github.event.inputs.platforms, 'linux')
+    # Pinned to 24.04: libwebkit2gtk-4.0-dev (used previously) was dropped
+    # after 22.04; 4.1 is what current JUCE loads.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
       - name: Install dependencies
+        # Per _tools/JUCE/docs/Linux Dependencies.md, minus the disabled
+        # ones (JUCE_USE_CURL=0 in CMakeLists, no ladspa/opengl modules).
+        # libjack-jackd2-dev is required because CMakeLists sets JUCE_JACK=1.
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake libasound2-dev libfreetype6-dev \
-            libgl1-mesa-dev libx11-dev libxcomposite-dev libxcursor-dev \
-            libxext-dev libxinerama-dev libxrandr-dev libwebkit2gtk-4.0-dev
+          sudo apt-get install -y \
+            libasound2-dev libjack-jackd2-dev \
+            libfontconfig1-dev libfreetype-dev \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
+            libxinerama-dev libxrandr-dev libxrender-dev libxi-dev \
+            libwebkit2gtk-4.1-dev
       - name: Configure CMake
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-      - name: Build All
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        # No LV2: it is not among FORMATS in CMakeLists.txt, so that
+        # target never existed and this step always failed.
         run: |
           cmake --build build --target ChameleonProcessor_VST3
-          cmake --build build --target ChameleonProcessor_LV2
           cmake --build build --target ChameleonProcessor_CLAP
           cmake --build build --target ChameleonProcessor_Standalone
+      - name: Package
+        run: |
+          cd build/ChameleonProcessor_artefacts/Release
+          zip -r "$GITHUB_WORKSPACE/ChameleonProcessor-linux.zip" .
       - uses: actions/upload-artifact@v4
         with:
           name: linux-ChameleonProcessor
-          path: build/*_artefacts/*
+          path: ChameleonProcessor-linux.zip
+          if-no-files-found: error
 
   release:
     if: github.ref_type == 'tag'
     needs: [build-windows, build-macos, build-linux]
     runs-on: ubuntu-latest
+    # Creating a GitHub Release requires write access to contents;
+    # without this the release step fails with 403.
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - name: Download Windows artifacts
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          name: windows-ChameleonProcessor
-          path: win-artifacts
-      - name: Download macOS artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: macos-ChameleonProcessor
-          path: macos-artifacts
-      - name: Download Linux artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: linux-ChameleonProcessor
-          path: linux-artifacts
+          path: artifacts
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            win-artifacts/**
-            macos-artifacts/**
-            linux-artifacts/**
+          files: artifacts/*/ChameleonProcessor-*.zip
           draft: false
           prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

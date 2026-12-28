@@ -74,7 +74,15 @@ ChameleonProcessorAudioProcessorEditor::ChameleonProcessorAudioProcessorEditor (
         apc::web::addApcNativeFunctions (
 #endif
         juce::WebBrowserComponent::Options {}
-            .withBackend (juce::WebBrowserComponent::Options::Backend::webview2)
+            .withBackend (
+#if JUCE_WINDOWS
+                    juce::WebBrowserComponent::Options::Backend::webview2
+#else
+                    // WebView2 doesn't exist off Windows (JUCE reports these
+                    // options unsupported there); use WebKit/default instead.
+                    juce::WebBrowserComponent::Options::Backend::defaultBackend
+#endif
+                )
             .withWinWebView2Options (
                 juce::WebBrowserComponent::Options::WinWebView2 {}
                     .withUserDataFolder (juce::File::getSpecialLocation(juce::File::tempDirectory))
@@ -282,7 +290,15 @@ void ChameleonProcessorAudioProcessorEditor::openPresetBrowserWindow()
     presetBrowserWebView = std::make_unique<juce::WebBrowserComponent> (
         apc::web::addApcNativeFunctions (
             juce::WebBrowserComponent::Options {}
-                .withBackend (juce::WebBrowserComponent::Options::Backend::webview2)
+                .withBackend (
+#if JUCE_WINDOWS
+                    juce::WebBrowserComponent::Options::Backend::webview2
+#else
+                    // WebView2 doesn't exist off Windows (JUCE reports these
+                    // options unsupported there); use WebKit/default instead.
+                    juce::WebBrowserComponent::Options::Backend::defaultBackend
+#endif
+                )
                 .withWinWebView2Options (
                     juce::WebBrowserComponent::Options::WinWebView2 {}
                         .withUserDataFolder (juce::File::getSpecialLocation (juce::File::tempDirectory))
