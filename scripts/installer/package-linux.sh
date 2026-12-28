@@ -36,6 +36,12 @@ done
 [[ -n "$VERSION" ]] || { echo "package-linux: could not parse VERSION from CMakeLists.txt - pass --version" >&2; exit 1; }
 [[ -n "$ARTEFACTS" ]] || ARTEFACTS="$ROOT/build/${NAME}_artefacts/Release"
 
+# Resolve paths BEFORE pushd: --out and discovered artefacts may be relative,
+# and the script deliberately changes directory while staging the tarball.
+if [[ "$ARTEFACTS" = /* ]]; then :; else ARTEFACTS="$ROOT/${ARTEFACTS#./}"; fi
+if [[ "$OUT" = /* ]]; then :; else OUT="$ROOT/${OUT#./}"; fi
+mkdir -p "$OUT"
+
 VST3="$ARTEFACTS/VST3/$NAME.vst3"; CLAP="$ARTEFACTS/CLAP/$NAME.clap"; EXE="$ARTEFACTS/Standalone/$NAME"
 for f in "$VST3" "$CLAP" "$EXE"; do
   [[ -e "$f" ]] || { echo "package-linux: missing artefact: $f (build first)" >&2; exit 1; }
