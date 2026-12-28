@@ -1,7 +1,7 @@
 # ChameleonProcessor — JUCE plugin with WebView2 UI
 # Standalone build: vendors JUCE (submodule) + APC framework headers (common/)
 cmake_minimum_required(VERSION 3.22)
-project(ChameleonProcessor VERSION 0.1.1 LANGUAGES C CXX)
+project(ChameleonProcessor VERSION 0.1.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -49,7 +49,7 @@ juce_add_plugin (ChameleonProcessor
     PLUGIN_CODE ChmP
     FORMATS VST3 AU Standalone
     PRODUCT_NAME "ChameleonProcessor"
-    VERSION 0.1.1
+    VERSION 0.1.2
     NEEDS_WEBVIEW2 TRUE
     NEEDS_WEB_BROWSER TRUE
 )
