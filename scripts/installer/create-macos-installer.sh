@@ -42,6 +42,13 @@ done
 [[ -n "$VERSION" ]] || { echo "create-macos-installer: could not parse VERSION from CMakeLists.txt - pass --version" >&2; exit 1; }
 [[ -n "$ARTEFACTS" ]] || ARTEFACTS="$ROOT/build/${NAME}_artefacts/Release"
 
+# Resolve paths BEFORE cd "$STAGE". --out dist is intentionally passed by CI,
+# and relative paths would otherwise be resolved inside the temporary staging
+# directory (the same bug that affected Linux packaging).
+if [[ "$ARTEFACTS" = /* ]]; then :; else ARTEFACTS="$ROOT/${ARTEFACTS#./}"; fi
+if [[ "$OUT" = /* ]]; then :; else OUT="$ROOT/${OUT#./}"; fi
+mkdir -p "$OUT"
+
 VST3="$ARTEFACTS/VST3/$NAME.vst3"; AU="$ARTEFACTS/AU/$NAME.component"
 CLAP="$ARTEFACTS/CLAP/$NAME.clap"; APP="$ARTEFACTS/Standalone/$NAME.app"
 
