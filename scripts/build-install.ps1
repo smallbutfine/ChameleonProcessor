@@ -25,6 +25,11 @@
 .PARAMETER NoInstall
     Build only; skip copying to the install locations.
 
+.PARAMETER Package
+    After building, also create the Windows installer package
+    (dist\ChameleonProcessor-<version>-Windows-Setup.exe) via
+    scripts\installer\create-windows-installer.ps1 (Inno Setup).
+
 .PARAMETER KeepWindowOpen
     Internal: set on the elevated relaunch so that window pauses at the
     end instead of closing immediately.
@@ -37,6 +42,7 @@
 param(
     [string]$Configuration = "Release",
     [switch]$NoInstall,
+    [switch]$Package,
     [switch]$KeepWindowOpen
 )
 
@@ -53,6 +59,7 @@ if (-not $isAdmin) {
     Write-Host "Requesting administrator rights..." -ForegroundColor Yellow
     $argList = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $PSCommandPath, "-Configuration", $Configuration, "-KeepWindowOpen")
     if ($NoInstall) { $argList += "-NoInstall" }
+    if ($Package) { $argList += "-Package" }
     if ($args) { $argList += $args }
     $proc = Start-Process powershell -ArgumentList $argList -Verb RunAs -Wait -PassThru
     exit $proc.ExitCode
@@ -113,6 +120,10 @@ try {
         Write-Host "Standalone -> $(Join-Path $appDir 'ChameleonProcessor.exe')"
 
         Write-Host "`nDone. Rescan plugins in your DAW to pick up the new build." -ForegroundColor Green
+    }
+
+    if ($Package) {
+        & (Join-Path $RepoRoot "scripts\installer\create-windows-installer.ps1") -ArtefactsDir $Artefacts
     }
 }
 catch {

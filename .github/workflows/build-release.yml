@@ -58,16 +58,19 @@ jobs:
           cmake --build build --target ChameleonProcessor_VST3
           cmake --build build --target ChameleonProcessor_Standalone
           cmake --build build --target ChameleonProcessor_CLAP
-      - name: Package
+      - name: Install Inno Setup
         shell: pwsh
-        run: >-
-          Compress-Archive
-          -Path build/ChameleonProcessor_artefacts/Release/*
-          -DestinationPath ChameleonProcessor-windows.zip
+        run: choco install innosetup -y --no-progress
+      - name: Package installer (.iss)
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { $ver = $env:GITHUB_REF_NAME.Substring(1) }
+          else { $ver = (Select-String -Path CMakeLists.txt -Pattern 'project\(ChameleonProcessor\s+VERSION\s+([0-9.]+)').Matches.Groups[1].Value }
+          ./scripts/installer/create-windows-installer.ps1 -Version $ver
       - uses: actions/upload-artifact@v4
         with:
           name: windows-ChameleonProcessor
-          path: ChameleonProcessor-windows.zip
+          path: dist/*.exe
           if-no-files-found: error
 
   build-macos:
@@ -91,14 +94,17 @@ jobs:
           cmake --build build --target ChameleonProcessor_AU
           cmake --build build --target ChameleonProcessor_CLAP
           cmake --build build --target ChameleonProcessor_Standalone
-      - name: Package
+      - name: Package (.dmg + .zip folder staging)
         run: |
-          cd build/ChameleonProcessor_artefacts/Release
-          zip -r "$GITHUB_WORKSPACE/ChameleonProcessor-macos.zip" .
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then VER="${GITHUB_REF_NAME#v}";
+          else VER="$(sed -n 's/.*project(ChameleonProcessor VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt | head -1)"; fi
+          bash scripts/installer/create-macos-installer.sh --version "$VER" --out dist
       - uses: actions/upload-artifact@v4
         with:
           name: macos-ChameleonProcessor
-          path: ChameleonProcessor-macos.zip
+          path: |
+            dist/*.dmg
+            dist/*.zip
           if-no-files-found: error
 
   build-linux:
@@ -135,14 +141,15 @@ jobs:
           cmake --build build --target ChameleonProcessor_VST3
           cmake --build build --target ChameleonProcessor_CLAP
           cmake --build build --target ChameleonProcessor_Standalone
-      - name: Package
+      - name: Package (.tar.gz)
         run: |
-          cd build/ChameleonProcessor_artefacts/Release
-          zip -r "$GITHUB_WORKSPACE/ChameleonProcessor-linux.zip" .
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then VER="${GITHUB_REF_NAME#v}";
+          else VER="$(sed -n 's/.*project(ChameleonProcessor VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt | head -1)"; fi
+          bash scripts/installer/package-linux.sh --version "$VER" --out dist
       - uses: actions/upload-artifact@v4
         with:
           name: linux-ChameleonProcessor
-          path: ChameleonProcessor-linux.zip
+          path: dist/*.tar.gz
           if-no-files-found: error
 
   release:
@@ -160,6 +167,6 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: artifacts/*/ChameleonProcessor-*.zip
+          files: artifacts/**
           draft: false
           prerelease: false
