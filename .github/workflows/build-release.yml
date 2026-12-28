@@ -36,6 +36,19 @@ jobs:
           # JUCE + clap-juce-extensions (+ its nested clap/clap-helpers).
           submodules: recursive
       - uses: ilammy/msvc-dev-cmd@v1
+      - name: Install WebView2 SDK (NuGet)
+        # JUCE's FindWebView2.cmake only searches the per-user NuGet cache
+        # (%USERPROFILE%\AppData\Local\PackageManagement\NuGet\Packages) for
+        # version 1.0.3485.44; runners don't have it preinstalled (it only
+        # worked locally where the package was already cached). Fetch the
+        # .nupkg directly and unpack it into that exact layout.
+        shell: pwsh
+        run: |
+          $pkgDir = Join-Path $env:USERPROFILE "AppData\Local\PackageManagement\NuGet\Packages\Microsoft.Web.WebView2.1.0.3485.44"
+          New-Item -ItemType Directory -Force $pkgDir | Out-Null
+          Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3485.44/microsoft.web.webview2.1.0.3485.44.nupkg" -OutFile "$env:RUNNER_TEMP\webview2.zip"
+          Expand-Archive "$env:RUNNER_TEMP\webview2.zip" -DestinationPath $pkgDir -Force
+          if (-not (Test-Path (Join-Path $pkgDir "build\native\include\WebView2.h"))) { throw "WebView2 package layout check failed: $pkgDir" }
       - name: Configure CMake
         # Ninja (preinstalled on the runner) instead of a VS generator
         # version that may not exist on newer images.
